@@ -4,10 +4,10 @@
 
 ## 安装环境
 
-在仓库根目录使用 Python 3.12 创建虚拟环境。以下命令适用于 Windows PowerShell。
+在仓库根目录使用 Python 3.12 创建虚拟环境。先用 `python --version` 确认当前终端使用的是 3.12。以下命令适用于 Windows PowerShell。
 
 ```powershell
-py -3.12 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
