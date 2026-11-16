@@ -1,0 +1,12 @@
+h5netcdf==1.4.1
+h5py==3.11.0
+joblib==1.4.2
+matplotlib==3.9.2
+numba==0.60.0
+numpy==1.26.4
+pandas==2.2.2
+pyshp==2.3.1
+python-docx==1.2.0
+scikit-learn==1.5.1
+scipy==1.13.1
+xarray==2023.6.0
