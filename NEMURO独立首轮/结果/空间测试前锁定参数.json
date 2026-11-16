@@ -1,0 +1,45 @@
+{
+  "selection": "Within each method, choose seed by site-equal 2015–2019 validation RMSE ratio",
+  "test_years": [
+    2020,
+    2025
+  ],
+  "selected": {
+    "random": {
+      "seed": 28,
+      "development_validation_rmse_ratio": 0.9525889100688807
+    },
+    "bayes": {
+      "seed": 39,
+      "development_validation_rmse_ratio": 0.9407803969257862
+    }
+  },
+  "finalists": {
+    "default": {
+      "vmax_large": 0.8,
+      "vmax_small": 0.4,
+      "k_no3_small": 1.0,
+      "k_no3_large": 3.0,
+      "grazing_small": 0.4
+    },
+    "random": {
+      "vmax_large": 0.6865059471081335,
+      "vmax_small": 0.3546665244336622,
+      "k_no3_small": 1.0,
+      "k_no3_large": 3.0,
+      "grazing_small": 0.4801288212833878
+    },
+    "bayes": {
+      "vmax_large": 0.6121386065249793,
+      "vmax_small": 0.3287157238063989,
+      "k_no3_small": 1.0,
+      "k_no3_large": 3.0,
+      "grazing_small": 0.4987435961330653
+    }
+  },
+  "source_sha256": {
+    "过程对照协议.json": "5ce78dd93e41824bdfd1d440091f08217089d9b6a798b0aeca521dcb17993ce5",
+    "同预算参数搜索评价.csv": "eb421ebe7279e66d85ee9d245ed172df5ce8b53c4e9ea0d9a5764e48477c7fb7",
+    "同预算参数搜索轨迹.csv": "c4fa2fbd240e1e868477f00128735921ea9fde02d244d380d54583b2751e956c"
+  }
+}

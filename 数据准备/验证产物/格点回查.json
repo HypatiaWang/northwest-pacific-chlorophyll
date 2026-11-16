@@ -1,0 +1,12 @@
+{
+  "month": "1998-04",
+  "latitude": 34.5,
+  "longitude": 144.5,
+  "pisces_file": "原始数据/pisces/pisces_1998-01_2002-12.nc",
+  "pisces_mg_m3": 0.8151881694793701,
+  "satellite_file": "原始数据/satellite/satellite_1998-01_1998-12.nc",
+  "satellite_valid_pixels": 49,
+  "satellite_mg_m3": 0.4000906718001489,
+  "satellite_cell_fraction": 1.0,
+  "bias_mg_m3": 0.4150974976792212
+}

@@ -1,0 +1,16 @@
+# Python environments and caches
+.deps/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local credentials and download logs
+.env
+.env.*
+*.log
+/数据准备/下载日志/
+
+# Downloaded datasets and generated NetCDF grids
+/数据准备/原始数据/
+*.nc
+*.partial.nc.*

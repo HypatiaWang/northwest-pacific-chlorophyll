@@ -1,0 +1,42 @@
+{
+  "sites": [
+    "W1",
+    "W2",
+    "S1",
+    "S2",
+    "T1",
+    "T2",
+    "N1",
+    "N2"
+  ],
+  "screening": "mean absolute fractional change in site RMSE under one-at-a-time +/-25%",
+  "ranking": {
+    "vmax_small": 0.07208660294749561,
+    "grazing_small": 0.05821709086881216,
+    "vmax_large": 0.04328665898976609,
+    "k_no3_small": 0.011615720727327881,
+    "k_no3_large": 0.00565199829451956
+  },
+  "parameters": [
+    "vmax_small",
+    "grazing_small",
+    "vmax_large"
+  ],
+  "evaluations_per_method_per_seed": 12,
+  "shared_initial_evaluations": 4,
+  "seeds": [
+    17,
+    28,
+    39
+  ],
+  "calibration_years": [
+    2002,
+    2014
+  ],
+  "validation_years": [
+    2015,
+    2019
+  ],
+  "objective": "site-equal mean RMSE divided by that site's default RMSE",
+  "seconds": 156.9176831000368
+}

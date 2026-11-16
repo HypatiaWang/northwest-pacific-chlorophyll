@@ -1,0 +1,24 @@
+{
+  "registered": "2026-11-15",
+  "unit": "degrees east and degrees north",
+  "first_experiment_site": "T1",
+  "forcing_years": [2001, 2025],
+  "calibration_years": [2002, 2014],
+  "selection_years": [2015, 2019],
+  "future_spatial_test_years": [2020, 2025],
+  "selection_rule": "Three marine points per atlas region, exact WOA23 grid centers. The five input variables were checked for completeness. Satellite targets at the four spatial-test coordinates were not opened in this experiment.",
+  "sites": [
+    {"id":"W1","region":"西缘带","lon":126.5,"lat":25.5,"role":"development"},
+    {"id":"W2","region":"西缘带","lon":129.5,"lat":31.5,"role":"development"},
+    {"id":"W3","region":"西缘带","lon":132.5,"lat":38.5,"role":"spatial_test"},
+    {"id":"S1","region":"副热带外海","lon":138.5,"lat":22.5,"role":"development"},
+    {"id":"S2","region":"副热带外海","lon":151.5,"lat":24.5,"role":"development"},
+    {"id":"S3","region":"副热带外海","lon":167.5,"lat":27.5,"role":"spatial_test"},
+    {"id":"T1","region":"中纬外海","lon":144.5,"lat":34.5,"role":"development"},
+    {"id":"T2","region":"中纬外海","lon":154.5,"lat":39.5,"role":"development"},
+    {"id":"T3","region":"中纬外海","lon":171.5,"lat":35.5,"role":"spatial_test"},
+    {"id":"N1","region":"北部外海","lon":151.5,"lat":44.5,"role":"development"},
+    {"id":"N2","region":"北部外海","lon":164.5,"lat":46.5,"role":"development"},
+    {"id":"N3","region":"北部外海","lon":175.5,"lat":49.5,"role":"spatial_test"}
+  ]
+}
