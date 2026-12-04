@@ -1,0 +1,41 @@
+{
+  "selection_rule": "Lowest 2015-2019 RMSE; ties prefer N0, then random, then bayes",
+  "baseline_n0_validation_rmse": 0.22151584670606925,
+  "method_finalists": {
+    "random": {
+      "seed": 28,
+      "validation_rmse": 0.19977075615251222,
+      "parameters": {
+        "vmax_large": 0.863579149318272,
+        "vmax_small": 0.3886192316420564,
+        "k_no3_small": 1.0,
+        "k_no3_large": 3.0,
+        "grazing_small": 0.49712821342508207
+      }
+    },
+    "bayes": {
+      "seed": 17,
+      "validation_rmse": 0.19217445425473428,
+      "parameters": {
+        "vmax_large": 0.8456847635068331,
+        "vmax_small": 0.4173708719048847,
+        "k_no3_small": 1.0,
+        "k_no3_large": 3.0,
+        "grazing_small": 0.4993134091058112
+      }
+    }
+  },
+  "selected_method": "bayes",
+  "selected_parameters": {
+    "vmax_large": 0.8456847635068331,
+    "vmax_small": 0.4173708719048847,
+    "k_no3_small": 1.0,
+    "k_no3_large": 3.0,
+    "grazing_small": 0.4993134091058112
+  },
+  "selected_validation_rmse": 0.19217445425473428,
+  "test_years": [
+    2020,
+    2025
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "protocol": {
+    "purpose": "Compare N1 search algorithms without modifying the GitHub repository",
+    "site": {
+      "id": "T1",
+      "longitude": 144.5,
+      "latitude": 34.5
+    },
+    "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+    "script_sha256": "1aa0e446049bd9a3d81e0f1687bf593760df766269ef6db1eb74be2313929463",
+    "parameters": [
+      "grazing_small",
+      "vmax_small",
+      "vmax_large"
+    ],
+    "bounds": "default * [0.75, 1.25]",
+    "budget_per_method_per_seed": 36,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "methods": [
+      "random",
+      "bayes",
+      "differential_evolution",
+      "pso",
+      "ga"
+    ],
+    "objective": "2002-2014 RMSE / N0 calibration RMSE",
+    "selection": "Within each method choose the seed with lowest 2015-2019 RMSE",
+    "test_policy": "2020-2025 observations are opened after the validation lock"
+  },
+  "selection": {
+    "selection": "Within each method choose the seed with lowest 2015-2019 RMSE",
+    "finalists": {
+      "random": {
+        "seed": 202,
+        "validation_rmse": 0.19639792763989616,
+        "parameters": {
+          "vmax_large": 0.6479809511419644,
+          "vmax_small": 0.43163581579118254,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.4855686025924712
+        }
+      },
+      "bayes": {
+        "seed": 101,
+        "validation_rmse": 0.19227984098583556,
+        "parameters": {
+          "vmax_large": 0.8577426119995217,
+          "vmax_small": 0.4139767836582314,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.49946419197678726
+        }
+      },
+      "differential_evolution": {
+        "seed": 101,
+        "validation_rmse": 0.19205408520929892,
+        "parameters": {
+          "vmax_large": 0.7418716148859613,
+          "vmax_small": 0.4164606010615889,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.5
+        }
+      },
+      "pso": {
+        "seed": 101,
+        "validation_rmse": 0.19208083567246775,
+        "parameters": {
+          "vmax_large": 0.8804828238947112,
+          "vmax_small": 0.4141384188440359,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.5
+        }
+      },
+      "ga": {
+        "seed": 202,
+        "validation_rmse": 0.1936507090127343,
+        "parameters": {
+          "vmax_large": 0.6479809511419644,
+          "vmax_small": 0.43163581579118254,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.5
+        }
+      }
+    },
+    "candidate_csv_sha256": "b7332ff2470283e369ed0196a406428f6d49003fa5a92ee5db53b18b3b07831c",
+    "test_years": [
+      2020,
+      2025
+    ]
+  },
+  "summary": [
+    {
+      "method": "random",
+      "mean_calibration_ratio": 0.9183296458684845,
+      "std_calibration_ratio": 0.008390127468586124,
+      "mean_validation_rmse": 0.19757250703972984,
+      "std_validation_rmse": 0.0016837851015968806,
+      "selected_seed": 202,
+      "validation_rmse": 0.19639792763989616,
+      "test_rmse": 0.19234941824310958,
+      "test_mae": 0.14691417121813,
+      "test_bias": -0.04481551035839482,
+      "test_peak": 5
+    },
+    {
+      "method": "bayes",
+      "mean_calibration_ratio": 0.8970852546853031,
+      "std_calibration_ratio": 0.00045576454974963345,
+      "mean_validation_rmse": 0.19265105357109977,
+      "std_validation_rmse": 0.0004285319020716999,
+      "selected_seed": 101,
+      "validation_rmse": 0.19227984098583556,
+      "test_rmse": 0.18695655645206136,
+      "test_mae": 0.1438430099840496,
+      "test_bias": -0.05055108431979736,
+      "test_peak": 5
+    },
+    {
+      "method": "differential_evolution",
+      "mean_calibration_ratio": 0.9064565351887285,
+      "std_calibration_ratio": 0.009292341343403262,
+      "mean_validation_rmse": 0.20232264922977194,
+      "std_validation_rmse": 0.014190987136531845,
+      "selected_seed": 101,
+      "validation_rmse": 0.19205408520929892,
+      "test_rmse": 0.18748859635823686,
+      "test_mae": 0.1441282999330582,
+      "test_bias": -0.05000847426608303,
+      "test_peak": 5
+    },
+    {
+      "method": "pso",
+      "mean_calibration_ratio": 0.9002787645947524,
+      "std_calibration_ratio": 0.00161335320564691,
+      "mean_validation_rmse": 0.19537235189873828,
+      "std_validation_rmse": 0.003545522111312054,
+      "selected_seed": 101,
+      "validation_rmse": 0.19208083567246775,
+      "test_rmse": 0.1875959328828179,
+      "test_mae": 0.14480740538045664,
+      "test_bias": -0.04886186298597877,
+      "test_peak": 5
+    },
+    {
+      "method": "ga",
+      "mean_calibration_ratio": 0.9096169497805932,
+      "std_calibration_ratio": 0.012883253415455228,
+      "mean_validation_rmse": 0.20214893185318092,
+      "std_validation_rmse": 0.010748359914585325,
+      "selected_seed": 202,
+      "validation_rmse": 0.1936507090127343,
+      "test_rmse": 0.1891216181848246,
+      "test_mae": 0.14520112504207733,
+      "test_bias": -0.04649967632090313,
+      "test_peak": 5
+    }
+  ],
+  "current_N1_test": {
+    "experiment": "current_N1",
+    "period": "test",
+    "n": 72,
+    "rmse": 0.18782561039889858,
+    "mae": 0.14432035509324884,
+    "bias": -0.049715251330809514,
+    "model_peak_month": 5,
+    "satellite_peak_month": 4,
+    "model_seasonal_amplitude": 0.5517780644561115,
+    "satellite_seasonal_amplitude": 0.3271162509918213
+  },
+  "seconds": 66.1856381999678
+}

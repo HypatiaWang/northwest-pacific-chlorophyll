@@ -4,6 +4,13 @@
 __pycache__/
 *.py[cod]
 
+# Local archives and generated integration reports
+/.archive/
+/服务/图集/联调结果_v2.json
+/服务/图集/联调_v2_逐月样例.csv
+/服务/站点预测/联调结果.json
+/服务/站点预测/联调_逐月样例.csv
+
 # Local credentials and download logs
 .env
 .env.*
@@ -14,6 +21,3 @@ __pycache__/
 /数据准备/原始数据/
 *.nc
 *.partial.nc.*
-
-# Internal working notes
-/实验重建执行计划.md

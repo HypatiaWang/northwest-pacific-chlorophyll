@@ -1,0 +1,33 @@
+{
+  "west": {
+    "site": "W3",
+    "region": "west",
+    "config": "kd0.7_c50",
+    "kd_scale": 0.7,
+    "initial_biomass_scale": 1.0,
+    "c_chl": 50.0,
+    "period": "validation",
+    "mean_phytoplankton_n": 0.1868067165131097,
+    "mean_gpp": 0.03425430025175675,
+    "mean_grazing": 0.012647409638181988,
+    "mean_respiration": 0.012212023343285035,
+    "mean_mortality": 0.004097778861833892,
+    "mean_light_limitation": 0.4294102868935319,
+    "mean_nutrient_limitation": 0.26914254765057255,
+    "viable": true,
+    "n": 60,
+    "rmse": 0.3466870102567243,
+    "mae": 0.18660074376306757,
+    "bias": -0.15662377623437654,
+    "model_peak_month": 3,
+    "satellite_peak_month": 4,
+    "model_seasonal_amplitude": 0.5954479037214544,
+    "satellite_seasonal_amplitude": 1.2408816814422607,
+    "feasible": true
+  },
+  "subtropic": {
+    "status": "no_viable_candidate",
+    "action": "retain_N0_safeguard"
+  },
+  "rule": "validation RMSE with viability; W5/S4 are replication checks"
+}

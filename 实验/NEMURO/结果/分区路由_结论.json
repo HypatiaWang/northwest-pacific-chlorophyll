@@ -1,0 +1,458 @@
+{
+  "protocol": {
+    "purpose": "Implement regional parameterization without satellite-based classification or per-site tuning",
+    "sites": [
+      {
+        "id": "T1",
+        "lon": 144.5,
+        "lat": 34.5
+      },
+      {
+        "id": "W3",
+        "lon": 132.5,
+        "lat": 38.5
+      },
+      {
+        "id": "S3",
+        "lon": 167.5,
+        "lat": 27.5
+      },
+      {
+        "id": "T3",
+        "lon": 171.5,
+        "lat": 35.5
+      },
+      {
+        "id": "N3",
+        "lon": 175.5,
+        "lat": 49.5
+      },
+      {
+        "id": "W5",
+        "lon": 130.5,
+        "lat": 35.5
+      },
+      {
+        "id": "S4",
+        "lon": 158.5,
+        "lat": 29.5
+      },
+      {
+        "id": "T4",
+        "lon": 164.5,
+        "lat": 39.5
+      },
+      {
+        "id": "N4",
+        "lon": 168.5,
+        "lat": 45.5
+      }
+    ],
+    "classification_period": [
+      "2002",
+      "2014"
+    ],
+    "classification_features": [
+      "longitude",
+      "winter_mean_surface_no3"
+    ],
+    "forbidden_classification_inputs": [
+      "satellite_chla",
+      "RMSE",
+      "validation/test scores"
+    ],
+    "rules_in_order": [
+      {
+        "name": "副热带贫营养",
+        "test": "winter_no3 < 0.1 mmol/m3",
+        "recipe": {
+          "exchange_days": 60.0,
+          "c_chl": 50.0,
+          "kd_scale": 1.0
+        },
+        "action": "N0 safeguard; population extinction requires process diagnosis"
+      },
+      {
+        "name": "北部富营养",
+        "test": "winter_no3 >= 5 mmol/m3",
+        "recipe": {
+          "exchange_days": 180.0,
+          "c_chl": 100.0,
+          "kd_scale": 0.4
+        },
+        "action": "locked structural candidate"
+      },
+      {
+        "name": "西缘带",
+        "test": "longitude < 137 E",
+        "recipe": {
+          "exchange_days": 60.0,
+          "c_chl": 50.0,
+          "kd_scale": 1.0
+        },
+        "action": "N0 safeguard; horizontal transport and local optics unresolved"
+      },
+      {
+        "name": "中纬外海",
+        "test": "otherwise",
+        "recipe": {
+          "exchange_days": 180.0,
+          "c_chl": 100.0,
+          "kd_scale": 0.4
+        },
+        "action": "locked structural candidate"
+      }
+    ],
+    "boundary_policy": "Each site uses its own 2002-2014 PISCES surface nutrient climatology",
+    "selection": "None in this run; recipes are pre-registered safeguards and locked candidate"
+  },
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+  "checks": {
+    "T1_N0": {
+      "min_state": 4.568244206268528e-134,
+      "max_monthly_budget_residual": 5.9396931817445875e-15,
+      "spinup_cycles": 15.0,
+      "spinup_state_change": 9.362604056221665e-06,
+      "mean_phytoplankton_n": 0.06485864606230156,
+      "max_phytoplankton_n": 0.5557738317586174
+    },
+    "T1_统一候选": {
+      "min_state": 1.0948491730438577e-21,
+      "max_monthly_budget_residual": 7.049916206369744e-15,
+      "spinup_cycles": 19.0,
+      "spinup_state_change": 8.29036491656332e-06,
+      "mean_phytoplankton_n": 0.08063698294339548,
+      "max_phytoplankton_n": 0.5413515456791047
+    },
+    "T1_分区路由": {
+      "min_state": 1.0948491730438577e-21,
+      "max_monthly_budget_residual": 7.049916206369744e-15,
+      "spinup_cycles": 19.0,
+      "spinup_state_change": 8.29036491656332e-06,
+      "mean_phytoplankton_n": 0.08063698294339548,
+      "max_phytoplankton_n": 0.5413515456791047
+    },
+    "W3_N0": {
+      "min_state": 1.494176166046548e-06,
+      "max_monthly_budget_residual": 7.258083023486961e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 8.903709314972419e-09,
+      "mean_phytoplankton_n": 0.16231694872413405,
+      "max_phytoplankton_n": 0.4290489785864369
+    },
+    "W3_统一候选": {
+      "min_state": 2.276740652121847e-05,
+      "max_monthly_budget_residual": 6.161737786669619e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 6.328645715397707e-07,
+      "mean_phytoplankton_n": 0.16005697195580007,
+      "max_phytoplankton_n": 0.3822846580755709
+    },
+    "W3_分区路由": {
+      "min_state": 1.494176166046548e-06,
+      "max_monthly_budget_residual": 7.258083023486961e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 8.903709314972419e-09,
+      "mean_phytoplankton_n": 0.16231694872413405,
+      "max_phytoplankton_n": 0.4290489785864369
+    },
+    "S3_N0": {
+      "min_state": 0.0,
+      "max_monthly_budget_residual": 2.9195396100689663e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.9874958586099793e-08,
+      "mean_phytoplankton_n": 2.1191136730530002e-139,
+      "max_phytoplankton_n": 6.021487695914645e-137
+    },
+    "S3_统一候选": {
+      "min_state": 0.0,
+      "max_monthly_budget_residual": 2.9214911739794402e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 2.0599898642879997e-08,
+      "mean_phytoplankton_n": 2.477304826282337e-137,
+      "max_phytoplankton_n": 7.035255336985828e-135
+    },
+    "S3_分区路由": {
+      "min_state": 0.0,
+      "max_monthly_budget_residual": 2.9195396100689663e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.9874958586099793e-08,
+      "mean_phytoplankton_n": 2.1191136730530002e-139,
+      "max_phytoplankton_n": 6.021487695914645e-137
+    },
+    "T3_N0": {
+      "min_state": 5.6264336382364535e-14,
+      "max_monthly_budget_residual": 9.353628982466944e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 5.644373857194296e-13,
+      "mean_phytoplankton_n": 0.13901505736175673,
+      "max_phytoplankton_n": 0.7029763568718893
+    },
+    "T3_统一候选": {
+      "min_state": 1.6724844482836062e-12,
+      "max_monthly_budget_residual": 5.162537064506978e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.5181846890754969e-09,
+      "mean_phytoplankton_n": 0.14234019758196448,
+      "max_phytoplankton_n": 0.6400616692378074
+    },
+    "T3_分区路由": {
+      "min_state": 1.6724844482836062e-12,
+      "max_monthly_budget_residual": 5.162537064506978e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.5181846890754969e-09,
+      "mean_phytoplankton_n": 0.14234019758196448,
+      "max_phytoplankton_n": 0.6400616692378074
+    },
+    "N3_N0": {
+      "min_state": 3.400470395494315e-05,
+      "max_monthly_budget_residual": 5.218048215738236e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 2.7755575615628914e-17,
+      "mean_phytoplankton_n": 0.9304660133079756,
+      "max_phytoplankton_n": 2.331462275311969
+    },
+    "N3_统一候选": {
+      "min_state": 0.00017145836267512987,
+      "max_monthly_budget_residual": 4.296563105299356e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 2.4158453015843406e-13,
+      "mean_phytoplankton_n": 0.9825730817793561,
+      "max_phytoplankton_n": 2.2346820915843852
+    },
+    "N3_分区路由": {
+      "min_state": 0.00017145836267512987,
+      "max_monthly_budget_residual": 4.296563105299356e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 2.4158453015843406e-13,
+      "mean_phytoplankton_n": 0.9825730817793561,
+      "max_phytoplankton_n": 2.2346820915843852
+    },
+    "W5_N0": {
+      "min_state": 5.387201684543761e-05,
+      "max_monthly_budget_residual": 1.4058199049316045e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 0.0,
+      "mean_phytoplankton_n": 0.27551757462277265,
+      "max_phytoplankton_n": 0.5170669089431055
+    },
+    "W5_统一候选": {
+      "min_state": 0.0003487861671824062,
+      "max_monthly_budget_residual": 1.199040866595169e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.2434497875801753e-14,
+      "mean_phytoplankton_n": 0.23545762364139697,
+      "max_phytoplankton_n": 0.42205553322874717
+    },
+    "W5_分区路由": {
+      "min_state": 5.387201684543761e-05,
+      "max_monthly_budget_residual": 1.4058199049316045e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 0.0,
+      "mean_phytoplankton_n": 0.27551757462277265,
+      "max_phytoplankton_n": 0.5170669089431055
+    },
+    "S4_N0": {
+      "min_state": 0.0,
+      "max_monthly_budget_residual": 2.87140103361061e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 4.26813867808668e-09,
+      "mean_phytoplankton_n": 9.713747427536427e-105,
+      "max_phytoplankton_n": 2.6317506069552003e-102
+    },
+    "S4_统一候选": {
+      "min_state": 0.0,
+      "max_monthly_budget_residual": 2.5431046157819992e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 4.229379836558176e-09,
+      "mean_phytoplankton_n": 6.3933959115052764e-108,
+      "max_phytoplankton_n": 1.7422441491821842e-105
+    },
+    "S4_分区路由": {
+      "min_state": 0.0,
+      "max_monthly_budget_residual": 2.87140103361061e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 4.26813867808668e-09,
+      "mean_phytoplankton_n": 9.713747427536427e-105,
+      "max_phytoplankton_n": 2.6317506069552003e-102
+    },
+    "T4_N0": {
+      "min_state": 2.5608974536495454e-09,
+      "max_monthly_budget_residual": 1.4876988529977098e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 2.3092638912203256e-14,
+      "mean_phytoplankton_n": 0.24370765459538993,
+      "max_phytoplankton_n": 0.9504246260786606
+    },
+    "T4_统一候选": {
+      "min_state": 4.7101071132465715e-08,
+      "max_monthly_budget_residual": 1.0769163338864018e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.8118839761882555e-13,
+      "mean_phytoplankton_n": 0.26178493158802896,
+      "max_phytoplankton_n": 0.9171057197057847
+    },
+    "T4_分区路由": {
+      "min_state": 4.7101071132465715e-08,
+      "max_monthly_budget_residual": 1.0769163338864018e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 1.8118839761882555e-13,
+      "mean_phytoplankton_n": 0.26178493158802896,
+      "max_phytoplankton_n": 0.9171057197057847
+    },
+    "N4_N0": {
+      "min_state": 4.659819595689491e-05,
+      "max_monthly_budget_residual": 4.590772206825022e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 0.0,
+      "mean_phytoplankton_n": 0.8126312465166625,
+      "max_phytoplankton_n": 1.9815298454772823
+    },
+    "N4_统一候选": {
+      "min_state": 0.00017745246280999249,
+      "max_monthly_budget_residual": 2.438327317833e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 7.638334409421077e-14,
+      "mean_phytoplankton_n": 0.8495940446808777,
+      "max_phytoplankton_n": 1.8135527197426191
+    },
+    "N4_分区路由": {
+      "min_state": 0.00017745246280999249,
+      "max_monthly_budget_residual": 2.438327317833e-14,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 7.638334409421077e-14,
+      "mean_phytoplankton_n": 0.8495940446808777,
+      "max_phytoplankton_n": 1.8135527197426191
+    }
+  },
+  "spatial_summary": [
+    {
+      "scenario": "N0",
+      "sites": 9,
+      "improved": 0,
+      "median_ratio": 1.0,
+      "mean_ratio": 1.0,
+      "mean_rmse": 0.5494662491475872
+    },
+    {
+      "scenario": "分区路由",
+      "sites": 9,
+      "improved": 5,
+      "median_ratio": 0.6565838512747344,
+      "mean_ratio": 0.7005462830457669,
+      "mean_rmse": 0.27307171261396546
+    },
+    {
+      "scenario": "统一候选",
+      "sites": 9,
+      "improved": 5,
+      "median_ratio": 0.6565838512747344,
+      "mean_ratio": 0.7625187254091574,
+      "mean_rmse": 0.28914192767269564
+    }
+  ],
+  "regional_summary": [
+    {
+      "region": "north",
+      "scenario": "N0",
+      "sites": 2,
+      "mean_rmse": 1.659842928240244,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": 1.2167232434155724
+    },
+    {
+      "region": "north",
+      "scenario": "分区路由",
+      "sites": 2,
+      "mean_rmse": 0.6721724029978242,
+      "mean_ratio_to_n0": 0.4045485343752008,
+      "mean_bias": 0.4540334488822082
+    },
+    {
+      "region": "north",
+      "scenario": "统一候选",
+      "sites": 2,
+      "mean_rmse": 0.6721724029978242,
+      "mean_ratio_to_n0": 0.4045485343752008,
+      "mean_bias": 0.4540334488822082
+    },
+    {
+      "region": "subtropical",
+      "scenario": "N0",
+      "sites": 2,
+      "mean_rmse": 0.07603132512946686,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": -0.06983021607932945
+    },
+    {
+      "region": "subtropical",
+      "scenario": "分区路由",
+      "sites": 2,
+      "mean_rmse": 0.07603132512946686,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": -0.06983021607932945
+    },
+    {
+      "region": "subtropical",
+      "scenario": "统一候选",
+      "sites": 2,
+      "mean_rmse": 0.07603132512946686,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": -0.06983021607932945
+    },
+    {
+      "region": "temperate",
+      "scenario": "N0",
+      "sites": 3,
+      "mean_rmse": 0.32258407871031186,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": 0.08587956320536105
+    },
+    {
+      "region": "temperate",
+      "scenario": "分区路由",
+      "sites": 3,
+      "mean_rmse": 0.1518474859377262,
+      "mean_ratio_to_n0": 0.498606492887167,
+      "mean_bias": -0.04264091825883414
+    },
+    {
+      "region": "temperate",
+      "scenario": "统一候选",
+      "sites": 3,
+      "mean_rmse": 0.1518474859377262,
+      "mean_ratio_to_n0": 0.498606492887167,
+      "mean_bias": -0.04264091825883414
+    },
+    {
+      "region": "west",
+      "scenario": "N0",
+      "sites": 2,
+      "mean_rmse": 0.2528477497289642,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": 0.00709358273094686
+    },
+    {
+      "region": "west",
+      "scenario": "分区路由",
+      "sites": 2,
+      "mean_rmse": 0.2528477497289642,
+      "mean_ratio_to_n0": 1.0,
+      "mean_bias": 0.00709358273094686
+    },
+    {
+      "region": "west",
+      "scenario": "统一候选",
+      "sites": 2,
+      "mean_rmse": 0.3251637174932501,
+      "mean_ratio_to_n0": 1.2788759906352574,
+      "mean_bias": -0.20898444462370952
+    }
+  ],
+  "limitations": [
+    "Subtropical extinction is not repaired; N0 fallback prevents further damage",
+    "West-margin horizontal transport remains unresolved; N0 fallback is a safeguard",
+    "Kd x 0.4 still lacks independent optical constraint"
+  ],
+  "seconds": 23.27
+}

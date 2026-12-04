@@ -1,0 +1,205 @@
+{
+  "selection": {
+    "rule": "Among candidate cases, choose the lowest site-equal mean 2015-2019 RMSE over all 8 sites. Selection never reads 2020-2025 observations.",
+    "candidate_site_equal_mean_validation_rmse": {
+      "gx2.5": 0.23129040953754515,
+      "gx2.0": 0.25441847778327165,
+      "gx1.5": 0.28508443460829763,
+      "N1_locked": 0.3055515919398051,
+      "gx1.0": 0.3329801276819825,
+      "gx0.5": 0.38894390101561316
+    },
+    "selected_case": "gx2.5",
+    "baseline_case": "N1_locked",
+    "modelled_seasonal_amplitude_by_site": {
+      "T1": 0.5450568612727525,
+      "M1": 0.9514052955879351,
+      "M2": 0.5711346373653454,
+      "N1": 3.037307479212817,
+      "N2": 1.137430237718285,
+      "W2": 0.221558363977193,
+      "S1": 4.555492284308269e-164,
+      "S2": 2.3822642864482492e-183
+    },
+    "responsive_sites": [
+      "T1",
+      "M1",
+      "M2",
+      "N1",
+      "N2",
+      "W2"
+    ],
+    "non_responsive_sites": [
+      "S1",
+      "S2"
+    ],
+    "responsive_non_north_sites": [
+      "T1",
+      "M1",
+      "M2",
+      "W2"
+    ],
+    "responsive_regions": [
+      "mid",
+      "north",
+      "west"
+    ],
+    "validation_delta_rmse_by_site": {
+      "T1": -0.04660228231388225,
+      "M1": 0.03404418308035051,
+      "M2": -0.04714930258863731,
+      "N1": -0.4547920999303745,
+      "N2": -0.07165669967155028,
+      "W2": -0.007933257793985155,
+      "S1": 0.0,
+      "S2": 0.0
+    },
+    "validation_mean_delta_by_region": {
+      "mid": -0.01990246727405635,
+      "north": -0.2632243998009624,
+      "west": -0.007933257793985155,
+      "subtropical": 0.0
+    },
+    "stability_of_selected_case": {
+      "case": "gx2.5",
+      "delta_rmse_by_responsive_site": {
+        "T1": -0.04660228231388225,
+        "M1": 0.03404418308035051,
+        "M2": -0.04714930258863731,
+        "N1": -0.4547920999303745,
+        "N2": -0.07165669967155028,
+        "W2": -0.007933257793985155
+      },
+      "mean_delta_responsive_sites": -0.09901490986967983,
+      "n_responsive_sites_non_worse": 5,
+      "n_responsive_sites": 6,
+      "n_responsive_non_north_non_worse": 3,
+      "n_responsive_non_north": 4,
+      "responsive_non_north_mean_delta": -0.01691016490403855,
+      "responsive_region_mean_delta": {
+        "mid": -0.01990246727405635,
+        "north": -0.2632243998009624,
+        "west": -0.007933257793985155
+      },
+      "n_responsive_regions_non_worse": 3,
+      "n_responsive_regions": 3,
+      "accepted": true
+    },
+    "stability_of_focus_case": {
+      "case": "gx2.0",
+      "delta_rmse_by_responsive_site": {
+        "T1": -0.03669239467793847,
+        "M1": 0.014278338233732202,
+        "M2": -0.035674969037624876,
+        "N1": -0.2877661526225448,
+        "N2": -0.05746732782025435,
+        "W2": -0.005742407327636492
+      },
+      "mean_delta_responsive_sites": -0.06817748554204446,
+      "n_responsive_sites_non_worse": 5,
+      "n_responsive_sites": 6,
+      "n_responsive_non_north_non_worse": 3,
+      "n_responsive_non_north": 4,
+      "responsive_non_north_mean_delta": -0.01595785820236691,
+      "responsive_region_mean_delta": {
+        "mid": -0.019363008493943717,
+        "north": -0.17261674022139956,
+        "west": -0.005742407327636492
+      },
+      "n_responsive_regions_non_worse": 3,
+      "n_responsive_regions": 3,
+      "accepted": true
+    },
+    "stability_criterion": {
+      "min_responsive_sites_non_worse": 5,
+      "min_responsive_non_north_non_worse": 3,
+      "min_responsive_regions_non_worse": 2,
+      "response_amplitude_threshold": 0.001
+    },
+    "global_deployment_accepted": true,
+    "test_period": [
+      2020,
+      2025
+    ],
+    "note": "Selection uses 2002-2019 only; written before any 2020-2025 read."
+  },
+  "diagnosis": {
+    "N1_locked_mean_validation_rmse": 0.305551591939805,
+    "selected_mean_validation_rmse": 0.23129040953754515,
+    "north_mean_validation_rmse": {
+      "N1_locked": 0.6923842369066092,
+      "selected": 0.4291598371056468
+    },
+    "non_north_mean_validation_rmse": {
+      "N1_locked": 0.17660737695087028,
+      "selected": 0.16533393368151128
+    }
+  },
+  "heldout": {
+    "N1_locked_mean_rmse": 0.31728604349856177,
+    "selected_mean_rmse": 0.2639651309539981,
+    "north_mean_rmse": {
+      "N1_locked": 0.7800030713391438,
+      "selected": 0.6213214458667423
+    },
+    "non_north_mean_rmse": {
+      "N1_locked": 0.16304703421836775,
+      "selected": 0.14484635931641668
+    },
+    "n_responsive_sites_improved": 6,
+    "n_responsive_sites": 6,
+    "n_responsive_non_north_sites_improved": 4,
+    "n_non_north_sites_improved_including_non_responsive": 6,
+    "sign_agreement_validation_vs_heldout": "5/6"
+  },
+  "per_site": {
+    "T1": {
+      "region": "mid",
+      "validation_delta_rmse": -0.04660228231388225,
+      "heldout_delta_rmse": -0.03880220882897767
+    },
+    "M1": {
+      "region": "mid",
+      "validation_delta_rmse": 0.03404418308035051,
+      "heldout_delta_rmse": -0.012309715985627079
+    },
+    "M2": {
+      "region": "mid",
+      "validation_delta_rmse": -0.04714930258863731,
+      "heldout_delta_rmse": -0.050203571382176015
+    },
+    "N1": {
+      "region": "north",
+      "validation_delta_rmse": -0.4547920999303745,
+      "heldout_delta_rmse": -0.19784446513541076
+    },
+    "N2": {
+      "region": "north",
+      "validation_delta_rmse": -0.07165669967155028,
+      "heldout_delta_rmse": -0.1195187858093921
+    },
+    "W2": {
+      "region": "west",
+      "validation_delta_rmse": -0.007933257793985155,
+      "heldout_delta_rmse": -0.007888553214925556
+    },
+    "S1": {
+      "region": "subtropical",
+      "validation_delta_rmse": 0.0,
+      "heldout_delta_rmse": 0.0
+    },
+    "S2": {
+      "region": "subtropical",
+      "validation_delta_rmse": 0.0,
+      "heldout_delta_rmse": 0.0
+    }
+  },
+  "conclusions": [
+    "响应性筛查：8 个站点中仅 T1、M1、M2、N1、N2、W2 共 6 个站点的模型叶绿素具有可分辨季节振幅；S1、S2 的 N1 锁定模拟生物量恒为零（边界硝酸盐约 0.001–0.002 mmol/m³，属营养盐极端贫乏），对任何摄食参数均无响应。它们 ΔRMSE=0 是模型崩溃，不能作为稳定性证据，已在判据中剔除。这直接指向下一步的营养盐边界处理。",
+    "按修正后的预注册判据，gx2.5 在 6 个响应站点中有 5 个不劣化，非北部响应站点 3/4 不劣化且平均 ΔRMSE -0.0169，响应区域 3/3 不劣化：跨区域稳定性判据通过。",
+    "直接回答『摄食翻倍是否稳定』：gx2.0（gmax_s=0.8，北部诊断入选候选）在 6 个响应站点中 5 个改善、非北部响应站点 3/4 改善、平均 ΔRMSE -0.0160，响应区域 3/3 不劣化，预注册判据通过。站点等权验证期 RMSE 由 0.3056 降至 0.2544。",
+    "但改善高度集中在北部：验证期北部平均 ΔRMSE -0.2632，非北部响应站点平均仅 -0.0169；因此结论是『不劣化且可小幅改善』，而非『各区域同等有效』。结合北部诊断，该改动仍属幅度修正，未修复峰月与冬季基线。",
+    "留出期站点等权平均 RMSE：N1 锁定 0.3173，gx2.5 0.2640；留出期响应站点改善 6/6，验证期与留出期改善方向一致 5/6。",
+    "劣化或改善最弱的响应站点：M1（中部，验证期 ΔRMSE +0.0340）、W2（西部，验证期 ΔRMSE -0.0079）、T1（中部，验证期 ΔRMSE -0.0466）。M1 是唯一在验证期系统性劣化、留出期却改善的站点，提示该点的摄食响应存在时间不稳定性。"
+  ]
+}

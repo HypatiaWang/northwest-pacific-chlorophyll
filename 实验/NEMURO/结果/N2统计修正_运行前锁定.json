@@ -1,0 +1,63 @@
+{
+  "experiment": "N2",
+  "site": {
+    "id": "T1",
+    "longitude": 144.5,
+    "latitude": 34.5
+  },
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+  "implementation_sha256": {
+    "run_n2.py": "272ea0bb82e4f2931df3cd288ce356b5f95512d34af77b763477ae41a59ee85c",
+    "nemuro_box.py": "b52c0e279e367adba5b68daf7c4f4ea40fcf17c9428a2e664ad7b4be783a3670",
+    "run_first_trial.py": "1ad5ffdb30d59360c606e902db41c1388b14ba8881a26813c9a1fd55c574c180",
+    "N1_selection": "2eda0b7516bd50b7a9ee8556530dbbe4a522c262bca0a056c108bc355edc14eb",
+    "N1_monthly": "322b049557df6f87a63bc5650d05511f0b6d28fe98b4a71e593c7367806a63bd"
+  },
+  "periods": {
+    "calibration": [
+      "2002",
+      "2014"
+    ],
+    "validation": [
+      "2015",
+      "2019"
+    ],
+    "test": [
+      "2020",
+      "2025"
+    ]
+  },
+  "epsilon_mg_m3": 0.0001,
+  "target": "log(satellite_chla + EPS) - log(N1_chla + EPS)",
+  "inverse": "max(exp(predicted_log) - EPS, 0)",
+  "feature_sets": {
+    "month_n1": [
+      "month",
+      "log_n1"
+    ],
+    "month_n1_mld_sla": [
+      "month",
+      "log_n1",
+      "log_mld",
+      "sla"
+    ],
+    "month_n1_env": [
+      "month",
+      "log_n1",
+      "log_mld",
+      "sla",
+      "sst",
+      "log_par"
+    ]
+  },
+  "alpha_grid": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "selection": "Lowest 2015-2019 RMSE; ties prefer earlier feature set then smaller alpha",
+  "fallback": "If the best ridge candidate does not beat N1 on validation, final N2 equals N1",
+  "test_policy": "2020-2025 satellite observations are opened only after the validation lock exists"
+}

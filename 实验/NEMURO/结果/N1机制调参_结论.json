@@ -1,0 +1,177 @@
+{
+  "protocol": {
+    "experiment": "N1",
+    "site": {
+      "id": "T1",
+      "longitude": 144.5,
+      "latitude": 34.5
+    },
+    "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+    "implementation_sha256": {
+      "run_n1.py": "070ef97b7dde54517a03952ab1f1d8979d1b75b1de6d8159a5ce579c4185442b",
+      "nemuro_box.py": "b52c0e279e367adba5b68daf7c4f4ea40fcf17c9428a2e664ad7b4be783a3670",
+      "run_first_trial.py": "1ad5ffdb30d59360c606e902db41c1388b14ba8881a26813c9a1fd55c574c180",
+      "run_parameter_search.py": "0f412dde523c455c7b10b7087345afbf9ca7227ec786b71dbb52f8ea5ba6705d"
+    },
+    "periods": {
+      "calibration": [
+        "2002",
+        "2014"
+      ],
+      "validation": [
+        "2015",
+        "2019"
+      ],
+      "test": [
+        "2020",
+        "2025"
+      ]
+    },
+    "parameters": [
+      "vmax_large",
+      "vmax_small",
+      "k_no3_small",
+      "k_no3_large",
+      "grazing_small"
+    ],
+    "default_parameters": {
+      "vmax_large": 0.8,
+      "vmax_small": 0.4,
+      "k_no3_small": 1.0,
+      "k_no3_large": 3.0,
+      "grazing_small": 0.4
+    },
+    "screening": "one-at-a-time +/-25% on 2002-2014 RMSE",
+    "search": {
+      "methods": [
+        "random",
+        "bayes"
+      ],
+      "evaluations_per_method_per_seed": 12,
+      "shared_initial_evaluations": 4,
+      "seeds": [
+        17,
+        28,
+        39
+      ],
+      "objective": "2002-2014 RMSE divided by the N0 calibration RMSE"
+    },
+    "selection": "Lowest 2015-2019 RMSE; ties prefer N0, then random, then bayes",
+    "test_policy": "2020-2025 satellite observations are not opened until selection is locked",
+    "step_days": 0.125
+  },
+  "sensitivity_ranking": {
+    "grazing_small": 0.1165819135772162,
+    "vmax_small": 0.042414666372191934,
+    "vmax_large": 0.012871312869719986,
+    "k_no3_small": 0.009276199738107449,
+    "k_no3_large": 5.084924525888823e-08
+  },
+  "screened_parameters": [
+    "grazing_small",
+    "vmax_small",
+    "vmax_large"
+  ],
+  "selection": {
+    "selection_rule": "Lowest 2015-2019 RMSE; ties prefer N0, then random, then bayes",
+    "baseline_n0_validation_rmse": 0.22151584670606925,
+    "method_finalists": {
+      "random": {
+        "seed": 28,
+        "validation_rmse": 0.19977075615251222,
+        "parameters": {
+          "vmax_large": 0.863579149318272,
+          "vmax_small": 0.3886192316420564,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.49712821342508207
+        }
+      },
+      "bayes": {
+        "seed": 17,
+        "validation_rmse": 0.19217445425473428,
+        "parameters": {
+          "vmax_large": 0.8456847635068331,
+          "vmax_small": 0.4173708719048847,
+          "k_no3_small": 1.0,
+          "k_no3_large": 3.0,
+          "grazing_small": 0.4993134091058112
+        }
+      }
+    },
+    "selected_method": "bayes",
+    "selected_parameters": {
+      "vmax_large": 0.8456847635068331,
+      "vmax_small": 0.4173708719048847,
+      "k_no3_small": 1.0,
+      "k_no3_large": 3.0,
+      "grazing_small": 0.4993134091058112
+    },
+    "selected_validation_rmse": 0.19217445425473428,
+    "test_years": [
+      2020,
+      2025
+    ]
+  },
+  "test_metrics": {
+    "N0": {
+      "experiment": "N0",
+      "period": "test",
+      "n": 72,
+      "rmse": 0.2006710057700945,
+      "mae": 0.15279134603857594,
+      "bias": -0.042700565643284887,
+      "model_peak_month": 5,
+      "satellite_peak_month": 4,
+      "model_seasonal_amplitude": 0.6553715798683304,
+      "satellite_seasonal_amplitude": 0.3271162509918213,
+      "rmse_ratio_to_n0": 1.0
+    },
+    "N1": {
+      "experiment": "N1",
+      "period": "test",
+      "n": 72,
+      "rmse": 0.18782561039889858,
+      "mae": 0.14432035509324884,
+      "bias": -0.049715251330809514,
+      "model_peak_month": 5,
+      "satellite_peak_month": 4,
+      "model_seasonal_amplitude": 0.5517780644561115,
+      "satellite_seasonal_amplitude": 0.3271162509918213,
+      "rmse_ratio_to_n0": 0.9359877859688774
+    }
+  },
+  "checks": {
+    "N0": {
+      "min_state": 4.568244206268528e-134,
+      "max_monthly_budget_residual": 5.9396931817445875e-15,
+      "spinup_cycles": 15.0,
+      "spinup_state_change": 9.362604056221665e-06
+    },
+    "random": {
+      "min_state": 1.6758935145964973e-21,
+      "max_monthly_budget_residual": 5.88418203051333e-15,
+      "spinup_cycles": 9.0,
+      "spinup_state_change": 7.312969642355328e-06
+    },
+    "bayes": {
+      "min_state": 6.55791449671623e-52,
+      "max_monthly_budget_residual": 7.473188734508085e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 8.34003548650492e-06
+    },
+    "N1": {
+      "min_state": 6.55791449671623e-52,
+      "max_monthly_budget_residual": 7.473188734508085e-15,
+      "spinup_cycles": 8.0,
+      "spinup_state_change": 8.34003548650492e-06
+    }
+  },
+  "selected_max_step_halving_chl_change": 1.3460743838455969e-05,
+  "interpretation": {
+    "test_improvement": true,
+    "peak_month_error_change": 0,
+    "amplitude_error_change": -0.10359351541221884
+  },
+  "seconds": 22.01764740003273
+}

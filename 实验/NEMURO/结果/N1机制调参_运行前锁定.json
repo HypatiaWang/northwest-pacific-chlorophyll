@@ -1,0 +1,61 @@
+{
+  "experiment": "N1",
+  "site": {
+    "id": "T1",
+    "longitude": 144.5,
+    "latitude": 34.5
+  },
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+  "implementation_sha256": {
+    "run_n1.py": "070ef97b7dde54517a03952ab1f1d8979d1b75b1de6d8159a5ce579c4185442b",
+    "nemuro_box.py": "b52c0e279e367adba5b68daf7c4f4ea40fcf17c9428a2e664ad7b4be783a3670",
+    "run_first_trial.py": "1ad5ffdb30d59360c606e902db41c1388b14ba8881a26813c9a1fd55c574c180",
+    "run_parameter_search.py": "0f412dde523c455c7b10b7087345afbf9ca7227ec786b71dbb52f8ea5ba6705d"
+  },
+  "periods": {
+    "calibration": [
+      "2002",
+      "2014"
+    ],
+    "validation": [
+      "2015",
+      "2019"
+    ],
+    "test": [
+      "2020",
+      "2025"
+    ]
+  },
+  "parameters": [
+    "vmax_large",
+    "vmax_small",
+    "k_no3_small",
+    "k_no3_large",
+    "grazing_small"
+  ],
+  "default_parameters": {
+    "vmax_large": 0.8,
+    "vmax_small": 0.4,
+    "k_no3_small": 1.0,
+    "k_no3_large": 3.0,
+    "grazing_small": 0.4
+  },
+  "screening": "one-at-a-time +/-25% on 2002-2014 RMSE",
+  "search": {
+    "methods": [
+      "random",
+      "bayes"
+    ],
+    "evaluations_per_method_per_seed": 12,
+    "shared_initial_evaluations": 4,
+    "seeds": [
+      17,
+      28,
+      39
+    ],
+    "objective": "2002-2014 RMSE divided by the N0 calibration RMSE"
+  },
+  "selection": "Lowest 2015-2019 RMSE; ties prefer N0, then random, then bayes",
+  "test_policy": "2020-2025 satellite observations are not opened until selection is locked",
+  "step_days": 0.125
+}

@@ -1,0 +1,24 @@
+{
+  "selection_rule": "Lowest 2015-2019 RMSE; ties prefer earlier feature set then smaller alpha",
+  "n1_validation_rmse": 0.19217445425473428,
+  "best_ridge_validation_rmse": 0.04440125930481601,
+  "selected_feature_set": "month_n1_env",
+  "selected_alpha": 0.1,
+  "selected_features": [
+    "month",
+    "log_n1",
+    "log_mld",
+    "sla",
+    "sst",
+    "log_par"
+  ],
+  "use_ridge": true,
+  "final_n2": "ridge",
+  "selection_csv_sha256": "6bd5258da8ec61cb87e68cf5593ed106fa137a7245e3d04d4839b91619caacdc",
+  "train_months": 152,
+  "validation_months": 60,
+  "test_years": [
+    2020,
+    2025
+  ]
+}

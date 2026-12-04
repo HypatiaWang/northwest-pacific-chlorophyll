@@ -1,0 +1,258 @@
+{
+  "sites": {
+    "N1": {
+      "satellite_peak_month": 6,
+      "N1_peak_month": 5,
+      "N1_diagnosis_rmse": 1.193525308353415,
+      "satellite_amplitude": 1.2246160507202148,
+      "N1_amplitude": 3.044158439514321,
+      "winter_baseline_satellite": 0.2538543939590454,
+      "winter_baseline_N1": 0.26025406055635153,
+      "grazing_onset_month": 3,
+      "population_net_change_sign_month": 6,
+      "nitrate_depletion_month": 7,
+      "grazing_to_gpp_at_model_peak": 0.2777650741211775
+    },
+    "N2": {
+      "satellite_peak_month": 5,
+      "N1_peak_month": 5,
+      "N1_diagnosis_rmse": 0.33341468551424636,
+      "satellite_amplitude": 0.42288511991500854,
+      "N1_amplitude": 1.137430237718285,
+      "winter_baseline_satellite": 0.21402496099472046,
+      "winter_baseline_N1": 0.021030510851999737,
+      "grazing_onset_month": 3,
+      "population_net_change_sign_month": 6,
+      "nitrate_depletion_month": 6,
+      "grazing_to_gpp_at_model_peak": 0.5142672422450937
+    }
+  },
+  "forcing_shift": {
+    "N1": {
+      "all_group_peak_by_shift": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "all_group_rmse_by_shift": [
+        1.4425,
+        1.3298,
+        1.1935,
+        1.1935,
+        1.3205
+      ],
+      "phase_tracks_forcing": true,
+      "single_group_peak_range": {
+        "light": [
+          5,
+          6
+        ],
+        "mld": [
+          5,
+          7
+        ],
+        "nutrients": [
+          5,
+          6
+        ],
+        "temp": [
+          5,
+          6
+        ]
+      },
+      "best_single_shift_by_rmse": "{'group': 'mld', 'shift_months': 2}"
+    },
+    "N2": {
+      "all_group_peak_by_shift": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "all_group_rmse_by_shift": [
+        0.4157,
+        0.3652,
+        0.3334,
+        0.3932,
+        0.4578
+      ],
+      "phase_tracks_forcing": true,
+      "single_group_peak_range": {
+        "light": [
+          5,
+          6
+        ],
+        "mld": [
+          4,
+          6
+        ],
+        "nutrients": [
+          5,
+          6
+        ],
+        "temp": [
+          5,
+          5
+        ]
+      },
+      "best_single_shift_by_rmse": "{'group': 'nutrients', 'shift_months': -2}"
+    }
+  },
+  "parameter_scan": {
+    "N1": {
+      "n_cases": 25,
+      "n_peak_matching": 8,
+      "matching_cases": [
+        "grazing_x1.5",
+        "grazing_x2",
+        "vmax_large_x0.6",
+        "vmax_large_x0.8",
+        "vmax_small_x0.8",
+        "exchange_30d",
+        "kd_x1.6",
+        "diel_light"
+      ],
+      "best_diagnosis_rmse_case": "depth_resolved",
+      "best_diagnosis_rmse": 0.6017471585957825
+    },
+    "N2": {
+      "n_cases": 25,
+      "n_peak_matching": 19,
+      "matching_cases": [
+        "N0",
+        "N1_locked",
+        "grazing_x0.5",
+        "grazing_x0.75",
+        "grazing_x1.5",
+        "grazing_x2",
+        "vmax_large_x0.8",
+        "vmax_large_x1.3",
+        "vmax_small_x0.6",
+        "vmax_small_x0.8",
+        "vmax_small_x1.3",
+        "exchange_30d",
+        "kd_x0.7",
+        "kd_x1.6",
+        "k_no3_large_1.5",
+        "k_no3_large_6",
+        "init_x0.5",
+        "init_x2",
+        "diel_light"
+      ],
+      "best_diagnosis_rmse_case": "grazing_x2",
+      "best_diagnosis_rmse": 0.25883101061916486
+    }
+  },
+  "selection": {
+    "rule": "For each site, among scanned configurations whose 2002-2019 model peak month equals the satellite peak month, choose the lowest 2002-2019 RMSE. If none matches, record no phase-repair candidate; never choose using test data.",
+    "chosen": {
+      "N1": {
+        "case": "grazing_x2",
+        "diagnosis_rmse": 0.8619279517426922,
+        "satellite_peak_month": 6,
+        "phase_repaired": true,
+        "n_matching_cases": 8
+      },
+      "N2": {
+        "case": "grazing_x2",
+        "diagnosis_rmse": 0.25883101061916486,
+        "satellite_peak_month": 5,
+        "phase_repaired": true,
+        "n_matching_cases": 19
+      }
+    },
+    "test_period": [
+      2020,
+      2025
+    ],
+    "note": "Selection uses 2002-2019 only; written before any 2020-2025 read."
+  },
+  "test_metrics": [
+    {
+      "site": "N1",
+      "experiment": "N0",
+      "n": 72,
+      "rmse": 1.2673998437315876,
+      "mae": 0.8610751852965881,
+      "bias": 0.6375033444477913,
+      "model_peak_month": 5,
+      "satellite_peak_month": 6,
+      "model_seasonal_amplitude": 3.3161942024072966,
+      "satellite_seasonal_amplitude": 2.6545352935791016
+    },
+    {
+      "site": "N1",
+      "experiment": "N1",
+      "n": 72,
+      "rmse": 1.2185565992097005,
+      "mae": 0.7970684490307074,
+      "bias": 0.5551222423214195,
+      "model_peak_month": 5,
+      "satellite_peak_month": 6,
+      "model_seasonal_amplitude": 3.2550522188237427,
+      "satellite_seasonal_amplitude": 2.6545352935791016
+    },
+    {
+      "site": "N1",
+      "experiment": "candidate",
+      "n": 72,
+      "rmse": 1.003803425067964,
+      "mae": 0.5736210833058291,
+      "bias": 0.19591216719191695,
+      "model_peak_month": 5,
+      "satellite_peak_month": 6,
+      "model_seasonal_amplitude": 2.27538836684817,
+      "satellite_seasonal_amplitude": 2.6545352935791016
+    },
+    {
+      "site": "N2",
+      "experiment": "N0",
+      "n": 72,
+      "rmse": 0.3819439787608407,
+      "mae": 0.2819661594556486,
+      "bias": 0.0949737391466963,
+      "model_peak_month": 4,
+      "satellite_peak_month": 5,
+      "model_seasonal_amplitude": 1.2638007062502523,
+      "satellite_seasonal_amplitude": 0.4577481150627136
+    },
+    {
+      "site": "N2",
+      "experiment": "N1",
+      "n": 72,
+      "rmse": 0.3414495434685871,
+      "mae": 0.25810109276949916,
+      "bias": 0.07928414274509953,
+      "model_peak_month": 5,
+      "satellite_peak_month": 5,
+      "model_seasonal_amplitude": 1.0749681737584635,
+      "satellite_seasonal_amplitude": 0.4577481150627136
+    },
+    {
+      "site": "N2",
+      "experiment": "candidate",
+      "n": 72,
+      "rmse": 0.2484704494205986,
+      "mae": 0.20277669664362252,
+      "bias": 0.014317402184513328,
+      "model_peak_month": 5,
+      "satellite_peak_month": 5,
+      "model_seasonal_amplitude": 0.9023185747318416,
+      "satellite_seasonal_amplitude": 0.4577481150627136
+    }
+  ],
+  "conclusions": [
+    "把全部驱动整体平移 k 个月，两个北部点的模型峰月严格跟随 k 月移动；说明季节相位由外部强迫场锁定，NEMURO 内部过程没有独立的年循环节奏。海温单独平移几乎不改变峰月。",
+    "单驱动平移是诊断构造、不是可部署方案，但它定位了偏差来源：营养盐边界提前 2 个月使诊断期 RMSE 降至 1.0278（N1）/ 0.2417（N2）；混合层深度推迟 2 个月使 N1 降至 1.0030，光照推迟 2 个月使 N2 降至 0.2688。误差对营养盐供给与混合层/光照的相对时序最敏感。",
+    "N1 点模型 5、6 月叶绿素分别约 3.28 和 3.21，形成宽平台，argmax 判为 5 月；按种群净变化判断，N1 生物量在 6 月才由增转减，与卫星 6 月峰月一致。因此 N1 的『峰月偏早一个月』主要是平台型峰值与卫星尖峰在指标上的差异，不宜直接解释为相位整体提前。N2 点峰月与卫星同为 5 月，其问题不是相位，而是振幅与冬季基线。",
+    "两点摄食均在 3 月即已启动；N1 在 5 月的摄食/总初级生产比约 0.28，损失远追不上生产，6 月种群净变化转负，硝酸盐到 7 月才跌破 1 mmol/m³（N2 为 6 月）。瓶颈是春季生产过强与营养盐耗竭时机，而非摄食启动过晚。",
+    "诊断期内混合层在 1–2 月与 9–12 月加深，卷入补给集中在这两段；3–8 月混合层持续变浅，春季没有卷入。因此『卷入偏晚』不成立，硝酸盐补给实际由边界交换（默认 60 天）与冬季存量控制，这解释了为何营养盐边界平移对误差最敏感。图中卷入量仅为相对时序示意，不作通量定量。",
+    "现有参数中最有效的是小型浮游植物摄食率翻倍（grazing_x2）：诊断期 RMSE 由 N1/N2 基线的 1.1935 / 0.3334 降至 0.8619 / 0.2588；留出期由 1.2186 / 0.3414 降至 1.0038 / 0.2485，偏差明显收敛。",
+    "但 N1 点该候选在诊断期峰月匹配 6 月、留出期仍为 5 月，峰月改善没有迁移；N2 点冬季基线仍近零（约 0.02 对卫星约 0.21），振幅仍约为卫星两倍。摄食翻倍属于幅度修正，不是稳健的相位修复。",
+    "depth_resolved 在 N1 诊断期 RMSE 最低（0.6017），但峰月推到 8 月、冬季基线降至 0.036，属于光响应结构改变，不能作为相位修复方案。",
+    "后续应优先处理营养盐边界/卷入时序与深度分辨光响应；摄食翻倍尚为北部两点结果，未做跨区域稳定性检验，不能直接部署，也不建议继续扩大生态参数网格。"
+  ]
+}

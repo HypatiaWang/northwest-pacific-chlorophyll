@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西北太平洋叶绿素季节预测台</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#ffffff; --line:#e2e9ee; --ink:#20303c; --sub:#5f7482;
+    --main:#1f6f8b; --main-dark:#17566c; --obs:#c0392b; --model:#d98c1f;
+    --band:rgba(31,111,139,.15); --ok:#1e7a52; --warn:#a5620a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;font-size:14px}
+  header{padding:22px 28px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+  h1{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:.3px}
+  .sub{color:var(--sub);font-size:13px;line-height:1.6}
+  .badges{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:#eef4f7;border:1px solid var(--line);color:var(--sub);
+         padding:3px 9px;border-radius:12px;font-size:12px}
+  .wrap{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;padding:18px 28px 40px;max-width:1400px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .card h2{margin:0 0 14px;font-size:15px;font-weight:600}
+  label{display:block;margin:0 0 6px;color:var(--sub);font-size:12.5px}
+  .field{margin-bottom:14px}
+  input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;
+         background:#fbfdfe;color:var(--ink);font-size:13px;font-family:inherit}
+  input[type=number]:focus,select:focus{outline:none;border-color:var(--main)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .range-row{display:flex;align-items:center;gap:10px}
+  input[type=range]{flex:1;accent-color:var(--main)}
+  .range-val{min-width:66px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--main)}
+  .check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;margin:2px 0 12px}
+  .check input{accent-color:var(--main);width:15px;height:15px}
+  button{border:0;border-radius:6px;padding:10px 14px;font-family:inherit;font-size:13px;cursor:pointer}
+  .btn-main{background:var(--main);color:#fff;width:100%;font-weight:600}
+  .btn-main:hover{background:var(--main-dark)}
+  .btn-ghost{background:#eef4f7;color:var(--main-dark);border:1px solid var(--line);flex:1}
+  .btn-ghost:hover{background:#e2eef3}
+  .quick{display:flex;gap:8px;margin-top:10px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .metric .k{color:var(--sub);font-size:12px;margin-bottom:6px}
+  .metric .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+  .metric .u{font-size:11px;color:var(--sub);font-weight:400;margin-left:3px}
+  .panel{margin-bottom:16px}
+  .panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .panel-title h2{margin:0}
+  .note{font-size:12px;color:var(--sub);line-height:1.7}
+  .status{font-size:12px;padding:8px 10px;border-radius:6px;margin-bottom:12px;display:none}
+  .status.err{display:block;background:#fdf0ee;border:1px solid #f0cfc9;color:#a03628}
+  .status.info{display:block;background:#eef5f8;border:1px solid #d5e6ee;color:var(--main-dark)}
+  svg{width:100%;height:auto;display:block}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:#f7fafb;color:var(--sub);font-weight:600}
+  tbody tr:hover{background:#f9fcfd}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:6px 0 0}
+  .lg{display:flex;align-items:center;gap:6px}
+  .sw{width:16px;height:3px;border-radius:2px;display:inline-block}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  summary{cursor:pointer;color:var(--main-dark);font-weight:600;font-size:13px}
+  details p{margin:9px 0 0;color:var(--sub);font-size:12.5px;line-height:1.8}
+  code{background:#eef4f7;padding:1px 5px;border-radius:3px;font-size:12px}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>西北太平洋叶绿素季节预测台</h1>
+  <div class="sub">按站点与目标年份生成逐月叶绿素预测，并对 2020–2025 年提供实测回测对照。方法为观测逐月气候态季节预报，机制模型支路仅作条件模拟对照。</div>
+  <div class="badges" id="badges"><span class="badge">正在加载配置…</span></div>
+</header>
+
+<div class="wrap">
+  <section class="card">
+    <h2>预测设置</h2>
+    <div class="field">
+      <label for="site">站点</label>
+      <select id="site"></select>
+    </div>
+    <div class="row2 field">
+      <div><label for="lon">经度 (°E)</label><input id="lon" type="number" step="0.25" value="144.5"></div>
+      <div><label for="lat">纬度 (°N)</label><input id="lat" type="number" step="0.25" value="34.5"></div>
+    </div>
+    <div class="field">
+      <label for="year">目标年份</label>
+      <input id="year" type="number" step="1" value="2026">
+      <div class="note" id="yearHint" style="margin-top:5px">2020–2025 可回测对照；2026 起为外推预报</div>
+    </div>
+    <div class="field">
+      <label for="anomaly">年际距平情景（mg/m³，用户设定，非模型输出）</label>
+      <div class="range-row">
+        <input id="anomaly" type="range" min="-0.10" max="0.10" step="0.01" value="0">
+        <span class="range-val" id="anomalyVal">0.00</span>
+      </div>
+    </div>
+    <label class="check"><input id="includeModel" type="checkbox" checked> 显示 NEMURO 机制模型对照</label>
+    <div class="field">
+      <label for="modelMode">机制模型参数</label>
+      <select id="modelMode">
+        <option value="N1">N1 贝叶斯率定（锁定）</option>
+        <option value="N0">N0 原始参数</option>
+      </select>
+    </div>
+    <button class="btn-main" id="run">生成预测</button>
+    <div class="quick">
+      <button class="btn-ghost" data-year="2024">回测 2024</button>
+      <button class="btn-ghost" data-year="2026">预报 2026</button>
+    </div>
+    <details>
+      <summary>方法与口径说明</summary>
+      <p>预测值 = 参考期 <b>2002–2019</b> 同月卫星叶绿素均值；P10/P90 为参考期同月历史变率范围，不是统计置信区间。参考期预注册、固定不变，不含 2020–2025 任何信息。</p>
+      <p>2020–2025 的实测仅用于回测显示，不参与预测构造；2026 年起为纯外推，无实测对照。年际距平由用户显式设定，属情景输入。</p>
+      <p id="benchNote">NEMURO 支路：2020 年起物理驱动（sst / mld / par）取历史逐月气候态，属条件模拟，不是驱动场预报。</p>
+      <p>本服务不预测年际异常；以月浓度预测精度论，现行机制模型尚无可证明的技巧，故主推气候态基线，机制模型用于过程归因与情景试验。</p>
+    </details>
+  </section>
+
+  <section>
+    <div id="status" class="status"></div>
+    <div class="metrics">
+      <div class="metric"><div class="k">预测年均值</div><div class="v" id="mMean">—</div></div>
+      <div class="metric"><div class="k">预测峰值月</div><div class="v" id="mPeak">—</div></div>
+      <div class="metric"><div class="k">季节振幅</div><div class="v" id="mAmp">—</div></div>
+      <div class="metric"><div class="k">回测 RMSE</div><div class="v" id="mRmse">—</div></div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-title"><h2>逐月预测与对照</h2>
+        <button class="btn-ghost" id="download" style="flex:0 0 auto;padding:6px 12px">下载 CSV</button></div>
+      <div id="chart"></div>
+      <div class="legend">
+        <span class="lg"><span class="sw" style="background:var(--main)"></span>气候态预测</span>
+        <span class="lg"><span class="sw" style="background:var(--band);height:10px"></span>P10–P90 历史变率</span>
+        <span class="lg"><span class="dot" style="background:var(--obs)"></span>卫星实测（仅回测年）</span>
+        <span class="lg"><span class="sw" style="background:var(--model)"></span>NEMURO 条件预报</span>
+      </div>
+      <div class="note" id="resultNote" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card panel">
+      <h2>逐月数据表（mg/m³）</h2>
+      <table>
+        <thead><tr><th>月份</th><th>预测</th><th>P10</th><th>P90</th><th>实测</th><th>机制模型</th><th>预测−实测</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="7" style="text-align:center;color:var(--sub)">尚未生成预测</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+let CFG=null, LAST=null;
+const $=id=>document.getElementById(id);
+const fmt=(v,d=4)=>v===null||v===undefined||!isFinite(v)?"—":Number(v).toFixed(d);
+
+function setStatus(msg,type){const e=$("status");e.className="status "+(type||"");e.textContent=msg||"";if(!msg)e.className="status";}
+
+async function loadConfig(){
+  try{
+    const r=await fetch("/api/config"), c=await r.json();
+    if(!c.ok)throw new Error(c.error||"配置加载失败");
+    CFG=c;
+    const sel=$("site");
+    c.sites.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name+"  ("+s.lon+"°E, "+s.lat+"°N)";sel.appendChild(o);});
+    const o=document.createElement("option");o.value="custom";o.textContent="自定义格点";sel.appendChild(o);
+    sel.addEventListener("change",()=>{
+      if(sel.value==="custom")return;
+      const s=c.sites.find(x=>x.id===sel.value);
+      $("lon").value=s.lon;$("lat").value=s.lat;
+    });
+    $("badges").innerHTML=
+      '<span class="badge">参考期 '+c.reference_period+'</span>'+
+      '<span class="badge">回测 '+c.backtest_period[0]+'–'+c.backtest_period[1]+'</span>'+
+      '<span class="badge">可预报至 '+c.forecast_year_range[1]+' 年</span>'+
+      '<span class="badge">数据指纹 '+c.data_sha256.slice(0,10)+'</span>'+
+      '<span class="badge">机制模型 '+(c.model_available?"可用":"不可用")+'</span>';
+    const b=c.benchmark||{};
+    if(b.observation_climatology!==undefined){
+      $("benchNote").innerHTML="NEMURO 支路：2020 年起物理驱动（sst / mld / par）取历史逐月气候态，属条件模拟，不是驱动场预报。8 站点等权留出期 RMSE：观测气候态 <code>"+
+        b.observation_climatology.toFixed(4)+"</code>、真预报 N1 <code>"+
+        (b.forecast_n1!==undefined?b.forecast_n1.toFixed(4):"—")+"</code>、真实驱动 B+C <code>"+
+        (b.hindcast_bc!==undefined?b.hindcast_bc.toFixed(4):"—")+"</code> mg/m³。";
+    }
+    if(!c.model_available){$("includeModel").checked=false;$("includeModel").disabled=true;}
+  }catch(e){setStatus("配置加载失败：" + e.message,"err");}
+}
+
+document.querySelectorAll("[data-year]").forEach(b=>b.addEventListener("click",()=>{
+  $("year").value=b.dataset.year;run();
+}));
+$("anomaly").addEventListener("input",()=>{$("anomalyVal").textContent=Number($("anomaly").value).toFixed(2);});
+$("run").addEventListener("click",run);
+$("download").addEventListener("click",downloadCsv);
+
+async function run(){
+  const q=new URLSearchParams({
+    lon:$("lon").value,lat:$("lat").value,year:$("year").value,
+    anomaly:$("anomaly").value,include_model:$("includeModel").checked?"1":"0",
+    model_mode:$("modelMode").value});
+  setStatus("正在计算…","info");
+  try{
+    const r=await fetch("/api/forecast?"+q.toString()), d=await r.json();
+    if(!d.ok)throw new Error(d.error||"预测失败");
+    LAST=d;render(d);setStatus("");
+  }catch(e){setStatus("预测失败："+e.message,"err");}
+}
+
+function render(d){
+  const m=d.months, pred=m.map(x=>x.pred), obs=m.map(x=>x.obs), mod=m.map(x=>x.model);
+  const mean=pred.reduce((a,b)=>a+b,0)/12;
+  const peak=pred.indexOf(Math.max(...pred))+1;
+  const amp=Math.max(...pred)-Math.min(...pred);
+  $("mMean").innerHTML=fmt(mean)+'<span class="u">mg/m³</span>';
+  $("mPeak").innerHTML=peak+'<span class="u">月</span>';
+  $("mAmp").innerHTML=fmt(amp)+'<span class="u">mg/m³</span>';
+  const rm=d.metrics?d.metrics.rmse:null;
+  $("mRmse").innerHTML=(rm===null?"—":fmt(rm))+'<span class="u">mg/m³</span>';
+
+  const hasObs=obs.some(v=>v!==null);
+  const mm=d.model_metrics?d.model_metrics.rmse:null;
+  $("resultNote").textContent=
+    (d.is_backtest
+      ? "目标年 "+d.year+" 属回测期：实测卫星叶绿素仅用于对照，未参与预测构造。预测 RMSE "+(rm===null?"—":fmt(rm))+" mg/m³"+(mm!==null?"，机制模型 RMSE "+fmt(mm)+" mg/m³":"")+"。"
+      : "目标年 "+d.year+" 为外推预报：无实测对照，区间为 2002–2019 同月历史变率（P10–P90）。")
+    + " 年际距平情景 "+d.anomaly.toFixed(2)+" mg/m³。";
+
+  drawChart(d);
+  const tb=$("tbody");tb.innerHTML="";
+  m.forEach(x=>{
+    const tr=document.createElement("tr");
+    const diff=(x.obs===null)?null:x.pred-x.obs;
+    tr.innerHTML="<td>"+x.month+" 月</td><td>"+fmt(x.pred)+"</td><td>"+fmt(x.p10)+"</td><td>"+fmt(x.p90)+
+      "</td><td>"+fmt(x.obs)+"</td><td>"+fmt(x.model)+"</td><td>"+fmt(diff)+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+function drawChart(d){
+  const W=720,H=320,L=58,R=18,T=22,B=42;
+  const m=d.months;
+  const vals=[];
+  m.forEach(x=>{[x.pred,x.p10,x.p90,x.obs,x.model].forEach(v=>{if(v!==null&&isFinite(v))vals.push(v);});});
+  let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(!isFinite(lo)||!isFinite(hi)){lo=0;hi=1;}
+  const pad=(hi-lo)*0.12||0.05;lo=Math.max(0,lo-pad);hi=hi+pad;
+  const X=i=>L+(W-L-R)*i/11, Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const path=(arr,cls)=>{const pts=arr.map((v,i)=>v===null?null:X(i)+","+Y(v)).filter(Boolean);
+    return pts.length?'<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+cls+'" stroke-width="2.2" stroke-linejoin="round"/>':'';};
+  const dash=(arr,cls)=>{const pts=arr.map((v,i)=>v===null?null:X(i)+","+Y(v)).filter(Boolean);
+    return pts.length?'<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+cls+'" stroke-width="1.8" stroke-dasharray="5 4"/>':'';};
+
+  let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  s+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="#fbfdfe" stroke="#e2e9ee"/>';
+  for(let k=0;k<=4;k++){
+    const v=lo+(hi-lo)*k/4,y=Y(v);
+    s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e8eef2" stroke-width="1"/>';
+    s+='<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#5f7482">'+v.toFixed(2)+'</text>';
+  }
+  for(let i=0;i<12;i++){
+    s+='<text x="'+X(i)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="10" fill="#5f7482">'+(i+1)+'</text>';
+  }
+  s+='<text x="'+L+'" y="14" font-size="10" fill="#5f7482">mg/m³</text>';
+  s+='<text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" fill="#5f7482">月份</text>';
+
+  const p10=m.map(x=>x.p10),p90=m.map(x=>x.p90);
+  if(p10.every(v=>v!==null)&&p90.every(v=>v!==null)){
+    const up=p90.map((v,i)=>X(i)+","+Y(v)).join(" ");
+    const dn=p10.map((v,i)=>X(i)+","+Y(v)).reverse().join(" ");
+    s+='<polygon points="'+up+" "+dn+'" fill="rgba(31,111,139,.15)" stroke="none"/>';
+  }
+  s+=dash(m.map(x=>x.model),"#d98c1f");
+  const obs=m.map(x=>x.obs);
+  if(obs.some(v=>v!==null)){
+    s+=path(obs,"rgba(192,57,43,.45)");
+    obs.forEach((v,i)=>{if(v!==null)s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.4" fill="#c0392b"/>';});
+  }
+  s+=path(m.map(x=>x.pred),"#1f6f8b");
+  m.forEach((x,i)=>{s+='<circle cx="'+X(i)+'" cy="'+Y(x.pred)+'" r="2.8" fill="#1f6f8b"/>';});
+  s+='</svg>';
+  $("chart").innerHTML=s;
+}
+
+function downloadCsv(){
+  if(!LAST){setStatus("请先生成预测","err");return;}
+  const head=["月份","预测","P10","P90","实测","机制模型"];
+  const lines=[head.join(",")];
+  LAST.months.forEach(x=>lines.push([x.month,x.pred,x.p10??"",x.p90??"",x.obs??"",x.model??""].join(",")));
+  const meta=["# 参考期 "+LAST.reference_period,"# 目标年 "+LAST.year,"# 年际距平 "+LAST.anomaly,"# 单位 mg/m³","# 方法 观测逐月气候态季节预报"];
+  const blob=new Blob(["\ufeff"+meta.join("\n")+"\n"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="叶绿素预测_"+LAST.lon+"E_"+LAST.lat+"N_"+LAST.year+".csv";
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+loadConfig().then(run);
+</script>
+</body>
+</html>

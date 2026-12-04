@@ -1,0 +1,176 @@
+{
+  "document": "西北太平洋叶绿素季节预测 — 模型/算法侧对接契约",
+  "version": "1.1",
+  "date": "2026-12-03",
+  "status": "已联调通过（端到端 24/24），可直接对接",
+
+  "ownership": {
+    "模型算法侧（我方）": [
+      "预测算法与参数：service.py",
+      "HTTP 接口：app.py 的 /api/* 路由",
+      "数据与模型只读访问，不含任何界面交付",
+      "口径约束、参考期锁定与结果校验"
+    ],
+    "交互界面侧（同学）": [
+      "页面布局、控件、图表、交互与视觉",
+      "调用本契约的接口并渲染返回结果",
+      "界面层不得重算、改写或重新解释模型结果"
+    ],
+    "非交付物说明": "forecast_console/templates/index.html 是我方内部自测页，仅用于验证接口连通与渲染，不属于对接交付物。服务根路径 / 仍返回该页，界面方请直接对接 /api/*，忽略或替换该页。"
+  },
+
+  "deliverables": {
+    "algorithm_module": "forecast_console/service.py（可直接 import）",
+    "api_service": "forecast_console/app.py（Flask，默认 127.0.0.1:8788）",
+    "contract": "forecast_console/API_CONTRACT.json（本文件）",
+    "example": "forecast_console/integration_example.py（可运行调用示例）",
+    "config_lock": "../预测服务_配置锁定.json（数据指纹与口径锁定，--check-lock 校验）",
+    "integration_check": "forecast_console/integration_check.py（模拟界面方的端到端联调自检）",
+    "integration_report": "../联调结果.json、../联调_逐月样例.csv、../对接说明.md",
+    "data_source": "只读。西北太平洋月网格.nc（0.25°，1993-01 至 2025-12）；仓库源码只读，不修改"
+  },
+
+  "channels": {
+    "python_direct": {
+      "适用": "同学侧也是 Python 服务，可直接调用算法层，无需起 HTTP",
+      "import": "sys.path.insert(0, '<forecast_console 绝对路径>'); import service",
+      "functions": {
+        "service.config()": "返回站点、网格、参考期、基准数值与方法说明",
+        "service.forecast(lon, lat, year, anomaly=0.0, include_model=True, model_mode='N1')": "返回逐月预测与回测指标"
+      },
+      "note": "两个函数均为纯计算，不写文件、不依赖 Flask；结果结构与 HTTP 接口完全一致"
+    },
+    "http_api": {
+      "适用": "前后端分离、Vue/React 或任意语言",
+      "base_url": "http://127.0.0.1:8788",
+      "启动": "cd forecast_console && python app.py；待日志出现 SERVICE_READY 后方可对接",
+      "校验": "python app.py --check-lock 返回 LOCK_OK",
+      "warmup": "启动阶段预热 8 个预设站点 2026 年含模型结果（实测 14.1s），numba JIT 与 350MB 数据指纹代价不再由界面首请求承担；预热后首请求实测 0.017s",
+      "host": "默认 127.0.0.1（同一机器不同端口即可直连）；跨机器用 python app.py --host 0.0.0.0 或 NEMURO_HOST 环境变量，并以局域网 IP 访问",
+      "cors": "已开放跨域：app.py 的 after_request 对所有响应附加 Access-Control-Allow-Origin: *（GET/OPTIONS）；界面可独立端口部署，无需代理"
+    }
+  },
+
+  "endpoints": [
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "params": [],
+      "returns": "{\"ok\": true, \"service\": \"chlorophyll-forecast-console\"}",
+      "purpose": "连通性检查"
+    },
+    {
+      "path": "/api/config",
+      "method": "GET",
+      "params": [],
+      "returns": "config() 结果",
+      "purpose": "界面初始化：站点列表、网格范围、年份范围、基准数值、方法说明"
+    },
+    {
+      "path": "/api/forecast",
+      "method": "GET",
+      "params": [
+        {"name": "lon", "type": "float", "required": false, "default": 144.5, "range": "120.0–180.0，须为 0.25 倍数", "desc": "经度 °E"},
+        {"name": "lat", "type": "float", "required": false, "default": 34.5, "range": "20.0–55.0，须为 0.25 倍数", "desc": "纬度 °N"},
+        {"name": "year", "type": "int", "required": false, "default": 2026, "range": "2020–2035", "desc": "目标年份；2020–2025 为回测，2026 起为外推"},
+        {"name": "anomaly", "type": "float", "required": false, "default": 0.0, "range": "±0.5（建议界面限制 ±0.10）", "desc": "年际距平情景，用户输入，非模型输出"},
+        {"name": "include_model", "type": "0|1", "required": false, "default": "1", "desc": "是否返回 NEMURO 机制模型对照"},
+        {"name": "model_mode", "type": "N0|N1", "required": false, "default": "N1", "desc": "机制模型参数：N0 原始 / N1 贝叶斯率定锁定值"}
+      ],
+      "purpose": "生成逐月预测"
+    }
+  ],
+
+  "response_schema": {
+    "ok": "bool，false 时读 error",
+    "lon": "float，规范化后的网格经度",
+    "lat": "float，规范化后的网格纬度",
+    "year": "int，目标年份",
+    "reference_period": "string，固定 2002-2019",
+    "anomaly": "float，本次使用的距平情景",
+    "is_backtest": "bool，目标年是否落在 2020–2025 回测期",
+    "n_reference_years": "int，参考期有效年数",
+    "months": "长度为 12 的数组，按 1–12 月顺序；每项字段：month(int)、pred(float 预测值)、p10(float|null 历史变率下界)、p90(float|null 历史变率上界)、obs(float|null 卫星实测，仅回测年有值)、model(float|null NEMURO 条件预报，include_model=0 时为 null)",
+    "metrics": "null 或对象；回测年才有。字段：n、rmse、mae、bias、pred_peak_month、obs_peak_month、pred_amplitude、obs_amplitude",
+    "model_metrics": "null 或对象；结构同 metrics，为机制模型对照的回测指标",
+    "model_available": "bool，该格点是否成功算出机制模型对照",
+    "model_mode": "string，本次机制模型参数口径",
+    "unit": "所有叶绿素数值单位均为 mg/m³"
+  },
+
+  "error_handling": {
+    "400": "参数格式错误、经纬度越界或非 0.25 网格点、年份越界、距平超范围、该格点参考期无有效观测",
+    "500": "数据读取或积分异常",
+    "shape": "{\"ok\": false, \"error\": \"中文错误说明\"}",
+    "ui_rule": "界面必须展示 error 文本，不得静默降级或自行填充占位数值"
+  },
+
+  "algorithms": {
+    "primary": {
+      "name": "观测逐月气候态季节预报",
+      "definition": "参考期 2002–2019 同月卫星叶绿素均值；P10/P90 为参考期同月历史变率分位",
+      "interval_note": "P10/P90 是历史变率范围，不是统计置信区间，界面不得标为置信区间",
+      "anomaly_note": "最终预测 = 气候态 + 用户设定距平，属情景输入"
+    },
+    "comparison": {
+      "name": "NEMURO 条件预报（对照支路）",
+      "definition": "2020 年起 sst/mld/par 以 2002–2019 逐月气候态替代后积分；N0 或 N1 锁定参数",
+      "note": "属条件模拟，不是驱动场预报；不承诺精度，界面不得标为『模型预报值』对外发布"
+    },
+    "benchmark_site_equal_mean_rmse_2020_2025": {
+      "observation_climatology": 0.2037,
+      "forecast_N1": 0.3107,
+      "hindcast_N1": 0.3173,
+      "hindcast_gx2.5": 0.2640,
+      "hindcast_B_plus_C": 0.2526,
+      "note": "8 站点等权留出期结果，来自既有实验结论，仅供界面展示基准；接口不实时计算这些候选方案"
+    },
+    "not_exposed": "N2 统计残差修正、分区 N2、B+C、摄食翻倍等均为未部署候选，不在本接口中提供实时计算"
+  },
+
+  "protocol_constraints": [
+    "参考期固定 2002–2019，界面不得开放修改；不得让 2020–2025 观测参与预测构造",
+    "2020–2025 实测仅用于回测对照，外推年份 obs 一律为 null",
+    "年际距平必须由用户显式设定，界面需标注为情景输入",
+    "不预测年际异常；不得把气候态预测包装为『模型预测的未来变化趋势』",
+    "机制模型支路仅作过程对照，界面需保留『条件模拟』标识",
+    "单位统一 mg/m³；所有数值保留 4 位小数展示即可",
+    "界面不得自行按其他时段重算气候态或修改返回数值"
+  ],
+
+  "ui_requirements": {
+    "最小控件": ["站点或经纬度选择", "目标年份", "年际距平情景", "机制模型对照开关", "生成/刷新"],
+    "最小展示": ["12 个月预测曲线与 P10–P90 区间带", "回测年叠加卫星实测点", "机制模型虚线（启用时）", "指标卡：年均值、峰值月、季节振幅、回测 RMSE", "12 月数据表与导出"],
+    "必须标注": ["参考期 2002–2019", "P10/P90 为历史变率而非置信区间", "机制支路为条件模拟", "外推年份无实测对照：obs 为 null 时显示「—」，不得填 0"],
+    "禁止": ["隐藏或淡化机制模型与实测的差距", "把未部署候选方案当作可用功能展示", "修改参考期或回测口径"]
+  },
+
+  "examples": {
+    "curl": "curl 'http://127.0.0.1:8788/api/forecast?lon=144.5&lat=34.5&year=2024'",
+    "python": "import service; r = service.forecast(144.5, 34.5, 2024); print(r['metrics']['rmse'])",
+    "sample_response_summary": {
+      "ok": true,
+      "lon": 144.5,
+      "lat": 34.5,
+      "year": 2024,
+      "reference_period": "2002-2019",
+      "is_backtest": true,
+      "metrics": {"rmse": 0.0529, "pred_peak_month": 4, "obs_peak_month": 4},
+      "model_metrics": {"rmse": 0.2071},
+      "months_first3": [
+        {"month": 1, "pred": 0.149, "p10": 0.128, "obs": 0.118, "model": 0.0},
+        {"month": 2, "pred": 0.172, "p10": 0.126, "obs": 0.169, "model": 0.0},
+        {"month": 3, "pred": 0.248, "p10": 0.167, "obs": 0.172, "model": 0.0}
+      ],
+      "note": "示例为真实回测输出的前 3 个月，完整响应含 12 个月及 p90 字段"
+    }
+  },
+
+  "validation": {
+    "config_lock": "python app.py --check-lock 返回 LOCK_OK",
+    "interface_tests": "Flask test_client 13 项接口与参数校验全过",
+    "end_to_end": "integration_check.py 模拟界面方（Origin localhost:5173）经真实 HTTP 打通全链路：24/24 通过、0 失败；含 CORS OPTIONS 预检、外推/回测/距平/N0-N1/自定义格点、4 类参数异常、契约字段自动比对、CSV 导出。报告见 ../联调结果.json",
+    "syntax": "前端内联脚本通过 node --check（仅内部自测页）",
+    "repository": "GitHub 本地克隆 status 哈希 10474efc…521ab 未变，9 项 unittest 全过，未 commit、未 push"
+  }
+}

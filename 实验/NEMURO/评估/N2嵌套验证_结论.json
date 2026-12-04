@@ -1,0 +1,126 @@
+{
+  "protocol": {
+    "purpose": "Nested time-block validation for N2 without modifying the GitHub repository",
+    "site": {
+      "id": "T1",
+      "longitude": 144.5,
+      "latitude": 34.5
+    },
+    "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+    "n1_monthly_sha256": "322b049557df6f87a63bc5650d05511f0b6d28fe98b4a71e593c7367806a63bd",
+    "script_sha256": "41ea5f9d0b36b241acf327863f613264e4bd7d584f8a89dc34c0c49d73accbdb",
+    "epsilon_mg_m3": 0.0001,
+    "folds": [
+      [
+        "2002",
+        "2005",
+        "2006",
+        "2007"
+      ],
+      [
+        "2002",
+        "2008",
+        "2009",
+        "2010"
+      ],
+      [
+        "2002",
+        "2011",
+        "2012",
+        "2014"
+      ]
+    ],
+    "feature_sets": {
+      "month_n1": [
+        "month",
+        "log_n1"
+      ],
+      "month_n1_mld_sla": [
+        "month",
+        "log_n1",
+        "log_mld",
+        "sla"
+      ],
+      "month_n1_env": [
+        "month",
+        "log_n1",
+        "log_mld",
+        "sla",
+        "sst",
+        "log_par"
+      ]
+    },
+    "alpha_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "selection": "Lowest mean RMSE across three rolling calibration-period folds",
+    "validation_policy": "2015-2019 is an outer confirmation, not used in nested selection",
+    "test_policy": "2020-2025 is opened after all nested finalists are locked"
+  },
+  "selection": {
+    "selection": "Lowest mean RMSE across three rolling calibration-period folds",
+    "nested_selected": {
+      "feature_set": "month_n1_mld_sla",
+      "alpha": 0.01,
+      "mean_cv_rmse": 0.05329170148627607
+    },
+    "per_feature_finalists": {
+      "month_n1": {
+        "alpha": 0.01,
+        "mean_cv_rmse": 0.06233143927036989,
+        "std_cv_rmse": 0.02524577912883973
+      },
+      "month_n1_mld_sla": {
+        "alpha": 0.01,
+        "mean_cv_rmse": 0.05329170148627607,
+        "std_cv_rmse": 0.025436534444708142
+      },
+      "month_n1_env": {
+        "alpha": 0.01,
+        "mean_cv_rmse": 0.05389468902497563,
+        "std_cv_rmse": 0.025384641985136208
+      }
+    },
+    "cv_csv_sha256": "32b88017891c947c3ae46a3902dac746336945e72d99cde97319b2aa91552591",
+    "outer_validation_years": [
+      2015,
+      2019
+    ],
+    "test_years": [
+      2020,
+      2025
+    ]
+  },
+  "current_N2_test": {
+    "experiment": "current_N2",
+    "period": "test",
+    "n": 72,
+    "rmse": 0.06447691296642774,
+    "mae": 0.031433120077854704,
+    "bias": 0.0014090610602707143,
+    "model_peak_month": 4,
+    "satellite_peak_month": 4,
+    "model_seasonal_amplitude": 0.2347417132401552,
+    "satellite_seasonal_amplitude": 0.3271162509918213
+  },
+  "nested_selected_test": {
+    "experiment": "nested_selected",
+    "period": "test",
+    "n": 72,
+    "rmse": 0.06554917103298666,
+    "mae": 0.03307156279700641,
+    "bias": 0.003653012929506586,
+    "model_peak_month": 4,
+    "satellite_peak_month": 4,
+    "model_seasonal_amplitude": 0.2335122974338149,
+    "satellite_seasonal_amplitude": 0.3271162509918213
+  },
+  "nested_vs_current_rmse_change_percent": 1.663010862690073,
+  "seconds": 3.197042799962219
+}

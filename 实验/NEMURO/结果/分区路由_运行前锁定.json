@@ -1,0 +1,108 @@
+{
+  "purpose": "Implement regional parameterization without satellite-based classification or per-site tuning",
+  "sites": [
+    {
+      "id": "T1",
+      "lon": 144.5,
+      "lat": 34.5
+    },
+    {
+      "id": "W3",
+      "lon": 132.5,
+      "lat": 38.5
+    },
+    {
+      "id": "S3",
+      "lon": 167.5,
+      "lat": 27.5
+    },
+    {
+      "id": "T3",
+      "lon": 171.5,
+      "lat": 35.5
+    },
+    {
+      "id": "N3",
+      "lon": 175.5,
+      "lat": 49.5
+    },
+    {
+      "id": "W5",
+      "lon": 130.5,
+      "lat": 35.5
+    },
+    {
+      "id": "S4",
+      "lon": 158.5,
+      "lat": 29.5
+    },
+    {
+      "id": "T4",
+      "lon": 164.5,
+      "lat": 39.5
+    },
+    {
+      "id": "N4",
+      "lon": 168.5,
+      "lat": 45.5
+    }
+  ],
+  "classification_period": [
+    "2002",
+    "2014"
+  ],
+  "classification_features": [
+    "longitude",
+    "winter_mean_surface_no3"
+  ],
+  "forbidden_classification_inputs": [
+    "satellite_chla",
+    "RMSE",
+    "validation/test scores"
+  ],
+  "rules_in_order": [
+    {
+      "name": "副热带贫营养",
+      "test": "winter_no3 < 0.1 mmol/m3",
+      "recipe": {
+        "exchange_days": 60.0,
+        "c_chl": 50.0,
+        "kd_scale": 1.0
+      },
+      "action": "N0 safeguard; population extinction requires process diagnosis"
+    },
+    {
+      "name": "北部富营养",
+      "test": "winter_no3 >= 5 mmol/m3",
+      "recipe": {
+        "exchange_days": 180.0,
+        "c_chl": 100.0,
+        "kd_scale": 0.4
+      },
+      "action": "locked structural candidate"
+    },
+    {
+      "name": "西缘带",
+      "test": "longitude < 137 E",
+      "recipe": {
+        "exchange_days": 60.0,
+        "c_chl": 50.0,
+        "kd_scale": 1.0
+      },
+      "action": "N0 safeguard; horizontal transport and local optics unresolved"
+    },
+    {
+      "name": "中纬外海",
+      "test": "otherwise",
+      "recipe": {
+        "exchange_days": 180.0,
+        "c_chl": 100.0,
+        "kd_scale": 0.4
+      },
+      "action": "locked structural candidate"
+    }
+  ],
+  "boundary_policy": "Each site uses its own 2002-2014 PISCES surface nutrient climatology",
+  "selection": "None in this run; recipes are pre-registered safeguards and locked candidate",
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481"
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132d38">
+  <title>西北太平洋叶绿素图集</title>
+  <link rel="stylesheet" href="/atlas.css">
+  <script src="/atlas.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="site-title"><span class="chart-mark" aria-hidden="true"></span><h1>西北太平洋叶绿素图集</h1></div>
+      <div class="extent"><b>120°–180°E</b><b>20°–55°N</b><span>1993–2035（含预测段）</span></div>
+    </div>
+  </header>
+  <div class="navigation">
+    <nav aria-label="图集视图">
+      <button type="button" data-view="comparison" aria-current="page">回报与观测</button>
+      <button type="button" data-view="evaluation">分区评价</button>
+      <button type="button" data-view="interannual">年际变化</button>
+      <button type="button" data-view="notes">数据说明</button>
+    </nav>
+  </div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="地图筛选">
+      <div id="time-controls" class="side-group">
+        <h2>选择月份</h2>
+        <label class="visually-hidden" for="month">选择月份</label>
+        <input type="month" id="month" min="1993-01" max="2035-12" value="2022-04">
+        <div class="month-step"><button type="button" id="previous">‹ 上月</button><button type="button" id="next">下月 ›</button></div>
+        <label class="visually-hidden" for="time-range">沿时间轴选择月份</label>
+        <input type="range" id="time-range" min="0" max="515" step="1" value="351">
+        <div class="range-labels"><span>1993.01</span><span>2025.12 实测止</span><span>2035.12 预测止</span></div>
+      </div>
+      <div class="side-group" id="region-controls">
+        <h2>统计海区</h2>
+        <div id="region-buttons" class="region-menu" aria-label="选择统计海区"></div>
+        <canvas id="locator" class="locator" aria-label="西北太平洋统计区位置图"></canvas>
+        <p id="region-extent" class="aside-detail">120°–180°E / 20°–55°N</p>
+      </div>
+      <div class="side-source">
+        <span>叶绿素 a　mg/m³</span>
+        <span>月尺度 · 0.25° 评价网格</span>
+      </div>
+    </aside>
+    <main>
+      <p class="status" id="status" role="status"></p>
+      <section id="comparison" class="view" aria-labelledby="comparison-title">
+        <div class="view-heading">
+          <div><h2 id="comparison-title">表层叶绿素回报与观测</h2><p id="comparison-date">正在加载格网</p><p class="aside-detail">2026 年 1 月起为预测段，无卫星实测对照。</p></div>
+          <a id="export-month" class="action" download>导出当月格网 CSV</a>
+        </div>
+        <dl class="metrics" id="metrics" aria-label="当月配对评价"></dl>
+        <div class="map-frame">
+          <div class="map-grid">
+            <figure><figcaption><strong>我方模型预测</strong></figcaption><canvas class="chart-map" data-field="0" tabindex="0" aria-label="我方模型预测地图，方向键移动选中格点"></canvas></figure>
+            <figure><figcaption><strong>GlobColour 卫星</strong></figcaption><canvas class="chart-map" data-field="1" tabindex="0" aria-label="卫星观测地图，方向键移动选中格点"></canvas></figure>
+            <figure><figcaption><strong>预测减观测</strong></figcaption><canvas class="chart-map" data-field="2" tabindex="0" aria-label="叶绿素差值地图，方向键移动选中格点"></canvas></figure>
+          </div>
+          <div class="map-legends">
+            <div class="legend"><span>浓度 (mg/m³)</span><div class="ramp chlorophyll"></div><div class="ticks"><span>0.05</span><span>0.2</span><span>1</span><span>4</span></div></div>
+            <div class="legend"><span>差值 (mg/m³)</span><div class="ramp signed"></div><div class="ticks"><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span></div></div>
+            <div class="map-key"><span><i></i>观测缺测</span><span><i class="land"></i>陆地</span></div>
+          </div>
+          <div class="map-provenance">海岸线 Natural Earth 1:50m · 我方季节预测模型 · CMEMS 卫星观测</div>
+        </div>
+        <p id="unavailable" class="coverage-note" hidden>该月无卫星实测对照：1997 年 9 月前为卫星记录空白，2026 年起为模型预测段。模型层仍可查看，配对误差不适用。</p>
+        <section class="point-section" aria-labelledby="point-title">
+          <div class="view-heading point-heading"><div><h3 id="point-title">格点时间序列</h3><p id="point-location">点击任一地图选择格点</p></div><div class="line-key"><span><i class="model"></i>我方模型</span><span><i class="obs"></i>卫星</span></div></div>
+          <dl class="point-values" id="point-values"></dl>
+          <canvas class="plot point-plot" id="point-plot" aria-label="选中格点的时间序列"></canvas>
+        </section>
+      </section>
+      <section id="evaluation" class="view" hidden aria-labelledby="evaluation-title">
+        <div class="view-heading">
+          <div><h2 id="evaluation-title">西北太平洋分区评价</h2><p>长期空间误差 · 1998–2014 年逐月气候态</p></div>
+          <a class="action" href="/seasonal.csv" download="分区季节循环.csv">导出季节循环 CSV</a>
+        </div>
+        <div class="evaluation-grid map-frame">
+          <figure><figcaption><strong>全时段格点 RMSE</strong><span>mg/m³</span></figcaption><canvas id="error-map" aria-label="西北太平洋格点长期误差地图"></canvas><div class="legend"><div class="ramp error"></div><div class="ticks"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span></div></div></figure>
+          <figure><figcaption><strong id="cycle-title">季节循环</strong><span>mg/m³</span></figcaption><canvas class="plot" id="cycle-plot" aria-label="选中海区叶绿素季节循环"></canvas><div class="line-key"><span><i class="model"></i>我方模型</span><span><i class="obs"></i>卫星</span></div></figure>
+        </div>
+        <div class="table-block">
+          <h3>季节峰值与振幅</h3>
+          <div class="table-wrap"><table id="region-scores"></table></div>
+          <p class="footnote">分区为固定经纬度统计带。空间 RMSE 使用格内卫星有效面积达到 50% 的配对。月 RMSE 中位数按各区逐月结果统计。</p>
+          <a class="inline-link" href="/monthly.csv" download="分区逐月评价.csv">下载逐月分区评价</a>
+        </div>
+      </section>
+      <section id="interannual" class="view" hidden aria-labelledby="annual-title">
+        <div class="view-heading">
+          <div><h2 id="annual-title">叶绿素年际变化</h2><p id="annual-subtitle"></p></div>
+          <a class="action" href="/annual.csv" download="分区年度距平.csv">导出年度距平 CSV</a>
+        </div>
+        <figure class="map-frame annual-figure"><figcaption><strong id="annual-region">区域年度距平</strong><span>相对 1998–2014 年</span></figcaption><canvas id="annual-plot" class="plot annual-plot" aria-label="卫星与我方模型的区域年度距平"></canvas><div class="line-key"><span><i class="model"></i>我方模型</span><span><i class="obs"></i>卫星</span></div></figure>
+        <section class="case-section" aria-labelledby="case-title">
+          <div class="view-heading"><div><h3 id="case-title">中纬外海异常年份</h3><p>2002–2019 年选取 · 135°–180°E / 30°–42°N</p></div><div class="segmented" id="case-buttons"></div></div>
+          <dl class="metrics" id="case-metrics"></dl>
+          <div class="map-frame">
+            <div class="map-grid case-maps">
+              <figure><figcaption><strong>卫星叶绿素年度距平</strong></figcaption><canvas id="case-sat" aria-label="卫星叶绿素年度距平地图"></canvas></figure>
+              <figure><figcaption><strong>我方模型年度距平</strong></figcaption><canvas id="case-model" aria-label="PISCES 年度距平地图"></canvas></figure>
+            </div>
+            <div class="map-legends"><div class="legend"><span>距平 (mg/m³)</span><div class="ramp signed"></div><div class="ticks"><span>−0.5</span><span>−0.25</span><span>0</span><span>+0.25</span><span>+0.5</span></div></div></div>
+          </div>
+          <div class="driver-section">
+            <div class="view-heading"><div><h3>环境变量的同期与前一月变化</h3><p id="case-explanation"></p></div><label>查看变量<select id="driver-picker"></select></label></div>
+            <canvas id="driver-plot" class="plot" aria-label="异常年份选择变量的逐月距平"></canvas>
+            <div class="table-wrap"><table id="driver-table"></table></div>
+            <p class="footnote" id="driver-evidence"></p>
+            <a class="inline-link" href="/drivers.csv" download="环境变量距平.csv">下载环境变量距平</a>
+          </div>
+        </section>
+      </section>
+      <section id="notes" class="view" hidden aria-labelledby="notes-title">
+        <div class="view-heading"><div><h2 id="notes-title">数据与评价口径</h2><p>西北太平洋研究区 · 月尺度表层叶绿素</p></div></div>
+        <dl class="method-list">
+          <div><dt>我方模型与预测</dt><dd>模型层为我方季节预测算法：参考期 2002–2019 逐月气候态，1993 年 1 月至 2035 年 12 月全时段同形输出。2026 年起为预测段，不预测年际异常；NEMURO 机制模型仅作站点级条件模拟对照，不进入全格网层。</dd></div>
+          <div><dt>卫星观测</dt><dd>CMEMS GlobColour，1997 年 9 月至 2025 年 12 月。约 4 km 的有效像元按球面相交面积汇总。</dd></div>
+          <div><dt>配对与覆盖</dt><dd>以海洋格点作为范围。统计指标使用同月同格点有效值，且目标格内卫星有效面积至少为 50%。地图保留部分覆盖格点，可点击查看其覆盖比例。月格网 CSV 包含格点面积及是否纳入评价的标记。</dd></div>
+          <div><dt>气候态与距平</dt><dd>叶绿素参考期为 1998–2014 年，分别计算模型与观测的同月气候态。区域年度距平须有 12 个有效月，每月配对格点面积至少覆盖本区 50%。格点年度地图至少需要 9 个有效月。</dd></div>
+          <div><dt>环境资料</dt><dd>温度和混合层深度来自 GLORYS12V1，SLA 来自 DUACS，营养盐来自 PISCES。PAR 来自 NASA POWER，2001 年起换为 CERES SYN1deg。案例环境距平采用 2002–2014 年参考期。</dd></div>
+          <div><dt>地图</dt><dd>海岸线来自 Natural Earth 1:50m。统计区按经纬度划分，分区线用于比较格点误差和季节循环。</dd></div>
+        </dl>
+        <div class="sources">
+          <a href="https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_029/description">PISCES</a>
+          <a href="https://data.marine.copernicus.eu/product/OCEANCOLOUR_GLO_BGC_L4_MY_009_104/description">GlobColour</a>
+          <a href="https://power.larc.nasa.gov/docs/methodology/data/derived/derived-parameters/">NASA POWER</a>
+          <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">Natural Earth</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer><span>西北太平洋叶绿素图集</span><span>CMEMS · NASA POWER · Natural Earth</span></footer>
+</body>
+</html>

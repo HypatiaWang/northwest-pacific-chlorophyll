@@ -1,0 +1,43 @@
+{
+  "n_test": 2017698,
+  "test_before_driver_mask": 2021928,
+  "total_seconds": 306.3298546000151,
+  "validation_winner": "P3",
+  "validation_rmse": {
+    "obs": 0.0,
+    "P0": 0.6113742905705407,
+    "P1": 0.5847192630559381,
+    "P2": 2.2446896175264994,
+    "P3": 0.38533929834195146,
+    "P3_no_mld": 0.39094568343514463
+  },
+  "ridge_alpha": 100,
+  "tree": {
+    "categorical_features": "warn",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0,
+    "learning_rate": 0.07,
+    "loss": "squared_error",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 35,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 20261115,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "n_train_common": 4267483,
+  "n_fit_sample": 249600,
+  "n_validation": 1670635,
+  "train_before_driver_mask": 4269454,
+  "validation_before_driver_mask": 1673694
+}
