@@ -1,0 +1,34 @@
+{
+  "name": "round2",
+  "parameters": {
+    "vmax_small": 0.4,
+    "vmax_large": 0.8,
+    "grazing_small": 0.5
+  },
+  "normalized_rmse": 0.9478218998457414,
+  "paired_months": 478,
+  "relative_gain_over_retained": 0.05217810015425861,
+  "max_site_ratio": 1.0000000000000018,
+  "evaluation_seconds": 0.6390485999872908,
+  "read_seconds": 5.951588099997025,
+  "jit_warmup_seconds": 3.816689100000076,
+  "total_seconds": 10.414993799990043,
+  "decision": "retain",
+  "completed_at": "2026-11-25T21:41:58.318046+08:00",
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+  "runner_sha256": "c15566109e98f1c84903b9cb1b724749603e123a6b74b34de0efdd599fb25868",
+  "numerical": {
+    "minimum_state": 0.0,
+    "max_budget_residual": 4.3298697960381105e-14
+  },
+  "site_ratios": {
+    "W1": 1.0000000000000004,
+    "W2": 0.9620542714579244,
+    "S1": 1.0,
+    "S2": 1.0000000000000018,
+    "T1": 0.8847049527132711,
+    "T2": 0.8994269341316901,
+    "N1": 0.9128832443908274,
+    "N2": 0.9235057960722163
+  }
+}

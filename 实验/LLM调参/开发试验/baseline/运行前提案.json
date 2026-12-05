@@ -1,0 +1,8 @@
+{
+  "name": "baseline",
+  "vmax_small": 0.4,
+  "vmax_large": 0.8,
+  "grazing_small": 0.4,
+  "reason": "运行默认参数，建立同点同月误差和过程诊断基线",
+  "created_at": "2026-11-25T21:39:51.777198+08:00"
+}

@@ -1,0 +1,61 @@
+{
+  "model": "NEMURO LLM 候选（第二轮）",
+  "model_code": "LLM-R2",
+  "shape": [
+    408,
+    141,
+    241
+  ],
+  "builder_sha256": "772b7bd222c094274b4f1183413c5b1c4b5757d8b1daecdd1182d90259aba88d",
+  "solver_sha256": "b52c0e279e367adba5b68daf7c4f4ea40fcf17c9428a2e664ad7b4be783a3670",
+  "parameter_lock_sha256": "97a6d3369e5991b4b6174f2b770bd4cbdcf510ab3b5b3787eb5d8005c15f0aa0",
+  "valid_input_cells": 28341,
+  "valid_model_cells": 28341,
+  "failed_or_unconverged": 0,
+  "kernel_verification": [
+    {
+      "site": "T1",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "M1",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "M2",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "N1",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "N2",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "W2",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "S1",
+      "max_absolute_difference": 0.0
+    },
+    {
+      "site": "S2",
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+  "output_sha256": "994f8542afbadffab2a25311036546d10c3d78c6cc9a69e330d1fbda43a68aa7",
+  "parameters": {
+    "vmax_large": 0.8,
+    "ecology": [
+      0.4,
+      1.0,
+      3.0,
+      0.5
+    ]
+  },
+  "note": "八点开发期选出的 LLM 候选逐格独立积分。图集用于展示条件模拟，不能据此推断全域精度。"
+}

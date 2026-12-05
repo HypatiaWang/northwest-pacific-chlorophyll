@@ -1,0 +1,50 @@
+{
+  "registered_date": "2026-11-25",
+  "scope": "Reuse existing NEMURO box model on the eight registered development sites only",
+  "prior_information": "Existing 2002-2019 calibration, sensitivity and search results are known; this is a feedback-loop demonstration and is not a new independent validation",
+  "calibration_period": "2002-2014",
+  "development_period": "2015-2019; used repeatedly for feedback and selection",
+  "sites": [
+    "W1",
+    "W2",
+    "S1",
+    "S2",
+    "T1",
+    "T2",
+    "N1",
+    "N2"
+  ],
+  "objective": "Mean of eight site RMSE / same-site baseline RMSE; equal site weights; lower is better",
+  "modifiable": {
+    "vmax_small": [
+      0.3,
+      0.5
+    ],
+    "vmax_large": [
+      0.6,
+      1.0
+    ],
+    "grazing_small": [
+      0.3,
+      0.5
+    ]
+  },
+  "fixed": [
+    "raw data",
+    "dates",
+    "site coordinates",
+    "observation mask >=50% coverage and positive concentration",
+    "nutrient boundary",
+    "60-day exchange",
+    "0.125-day step",
+    "spinup",
+    "chlorophyll conversion",
+    "model equations",
+    "other parameters"
+  ],
+  "max_attempts": 2,
+  "max_seconds_per_evaluation": 180,
+  "retention": "At least 1% reduction in normalized RMSE relative to current retained version; no site RMSE exceeds 110% of baseline; finite states; no states below -1e-8 and material residual <=1e-8; runtime <=180s. Otherwise revert.",
+  "timing": "Report data read, JIT warmup, integration plus scoring, and total time separately; all included in the observed wall-time check",
+  "current_retained": "round2"
+}

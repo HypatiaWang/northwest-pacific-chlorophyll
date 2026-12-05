@@ -1,0 +1,139 @@
+{
+  "model": "NEMURO LLM 候选（第二轮）",
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "name": "独立验证、构建记录和地图的参数指纹一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "构建记录保存全量 LLM 参数及正确的原始数据指纹",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "8 个预设站点的逐格求解内核与原始求解器一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "地图时间轴、网格和派生统计一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "有效格点存在且不包含陆地，叶绿素有限且非负",
+      "pass": true,
+      "detail": {
+        "valid_cells": 28341,
+        "complete_forcing_cells": 28341
+      }
+    },
+    {
+      "name": "外推期的卫星观测、覆盖率和差值均为空",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "四个独立格点的历史地图值与逐站验证结果相同",
+      "pass": true,
+      "detail": {
+        "IW": 3.567609996313337e-08,
+        "IS": 0.0,
+        "IT": 4.0383407506894287e-08,
+        "IN": 2.9750918084658906e-07
+      }
+    },
+    {
+      "name": "2024 站点条件模拟和原求解器一致",
+      "pass": true,
+      "detail": 1.592334317734867e-07
+    },
+    {
+      "name": "回测有卫星配对和模型误差",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "2026 站点条件模拟和原求解器一致",
+      "pass": true,
+      "detail": 1.3611566807014697e-07
+    },
+    {
+      "name": "2026 外推站点与地图一致且无卫星误差",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "2035 站点条件模拟和原求解器一致",
+      "pass": true,
+      "detail": 2.037768833673681e-07
+    },
+    {
+      "name": "2035 外推站点与地图一致且无卫星误差",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "历史导出的版本和面积加权 RMSE 与图集一致",
+      "pass": true,
+      "detail": {
+        "csv_rmse": 0.7798765350393211,
+        "atlas_rmse": 0.779876553,
+        "n": 28152
+      }
+    },
+    {
+      "name": "年度观测对照截止于 2025 年",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "拒绝无效输入 model_mode=N1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "拒绝无效输入 lon=nan",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "拒绝无效输入 year=2036",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "浏览器首页展示 LLM 候选并默认选择锁定参数",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "在线图集版本等于本地构建",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "2024-04 页面地图接口与重建网格一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "2026-04 页面地图接口与重建网格一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "在线站点端点默认返回 12 个月 LLM 曲线",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "在线导出携带 LLM 版本和锁定指纹",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

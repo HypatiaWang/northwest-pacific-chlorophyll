@@ -1,0 +1,41 @@
+{
+  "frozen_at": "2026-12-05T00:33:57+08:00",
+  "purpose": "独立空间检验与全域演示共用候选。参数锁定先于独立格点评分。",
+  "source_sha256": "54ce91f91fb72fedc0fcb05f819f64d49a3d54a7720f285458ce8f4833cd9481",
+  "solver_sha256": "b52c0e279e367adba5b68daf7c4f4ea40fcf17c9428a2e664ad7b4be783a3670",
+  "display_model": "LLM-R2",
+  "models": {
+    "N0": {
+      "label": "N0 默认参数",
+      "parameters": {
+        "vmax_small": 0.4,
+        "k_no3_small": 1.0,
+        "k_no3_large": 3.0,
+        "grazing_small": 0.4,
+        "vmax_large": 0.8
+      }
+    },
+    "N1": {
+      "label": "N1 贝叶斯",
+      "parameters": {
+        "vmax_large": 0.8456847635068331,
+        "vmax_small": 0.4173708719048847,
+        "k_no3_small": 1.0,
+        "k_no3_large": 3.0,
+        "grazing_small": 0.4993134091058112
+      },
+      "record_sha256": "2eda0b7516bd50b7a9ee8556530dbbe4a522c262bca0a056c108bc355edc14eb"
+    },
+    "LLM-R2": {
+      "label": "NEMURO LLM 候选（第二轮）",
+      "parameters": {
+        "vmax_small": 0.4,
+        "k_no3_small": 1.0,
+        "k_no3_large": 3.0,
+        "grazing_small": 0.5,
+        "vmax_large": 0.8
+      },
+      "record_sha256": "997ce95811e62f9b5c7adf0dfdde0b80ad3a3c2ecab2b14d7badafe0fe2940d1"
+    }
+  }
+}

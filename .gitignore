@@ -10,6 +10,8 @@ __pycache__/
 /服务/图集/联调_v2_逐月样例.csv
 /服务/站点预测/联调结果.json
 /服务/站点预测/联调_逐月样例.csv
+/服务/LLM图集/data/
+/服务/LLM图集/results/
 
 # Local credentials and download logs
 .env

@@ -1,0 +1,5 @@
+# Preserve byte-for-byte fingerprints used by the LLM experiment records.
+实验/LLM调参/参数锁定.json -text
+实验/LLM调参/独立验证/独立格点与评分锁定.json -text
+实验/LLM调参/独立验证/原始验证脚本.py -text
+实验/LLM调参/开发试验/原始运行脚本.py -text
